@@ -143,6 +143,6 @@ public class LoggingAspect {
     }
 
     private String getFullMethodName(Signature signature) {
-        return String.format("%s.%s()", signature.getDeclaringTypeName(), signature.getName());
+        return "%s.%s()".formatted(signature.getDeclaringTypeName(), signature.getName());
     }
 }

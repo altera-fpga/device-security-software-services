@@ -89,7 +89,7 @@ public class CertificateChainCreator {
         try {
             return toX509Certificate(certBytes);
         } catch (X509CertificateParsingException e) {
-            log.error(String.format("Failed to parse certificate bytes: %s", toHex(certBytes)), e);
+            log.error("Failed to parse certificate bytes: %s".formatted(toHex(certBytes)), e);
             throw new ProvisioningGenericException(ErrorCodeMap.FAILED_TO_PARSE_CERTIFICATE_FROM_DEVICE);
         }
     }

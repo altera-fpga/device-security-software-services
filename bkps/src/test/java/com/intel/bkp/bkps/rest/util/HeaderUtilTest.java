@@ -35,7 +35,6 @@ package com.intel.bkp.bkps.rest.util;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpHeaders;
 
-import java.util.Collections;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -53,8 +52,8 @@ public class HeaderUtilTest {
         // given
         String message = "TestMessage";
         String param = "1";
-        List<String> params = Collections.singletonList(param);
-        List<String> messages = Collections.singletonList(message);
+        List<String> params = List.of(param);
+        List<String> messages = List.of(message);
 
         // when
         HttpHeaders headers = HeaderUtil.createAlert(message, param);
@@ -68,8 +67,8 @@ public class HeaderUtilTest {
         // given
         String name = "ConfigurationEntity";
         String param = "1";
-        List<String> params = Collections.singletonList(param);
-        List<String> messages = Collections.singletonList("A new " + name + " is created with identifier " + param);
+        List<String> params = List.of(param);
+        List<String> messages = List.of("A new " + name + " is created with identifier " + param);
 
         // when
         HttpHeaders headers = HeaderUtil.createEntityCreationAlert(name, param);
@@ -83,8 +82,8 @@ public class HeaderUtilTest {
         // given
         String name = "ConfigurationEntity";
         String param = "1";
-        List<String> params = Collections.singletonList(param);
-        List<String> messages = Collections.singletonList("A " + name + " is updated with identifier " + param);
+        List<String> params = List.of(param);
+        List<String> messages = List.of("A " + name + " is updated with identifier " + param);
 
         // when
         HttpHeaders headers = HeaderUtil.createEntityUpdateAlert(name, param);
@@ -98,8 +97,8 @@ public class HeaderUtilTest {
         // given
         String name = "ConfigurationEntity";
         String param = "1";
-        List<String> params = Collections.singletonList(param);
-        List<String> messages = Collections.singletonList("A " + name + " is deleted with identifier " + param);
+        List<String> params = List.of(param);
+        List<String> messages = List.of("A " + name + " is deleted with identifier " + param);
 
         // when
         HttpHeaders headers = HeaderUtil.createEntityDeletionAlert(name, param);
@@ -112,21 +111,21 @@ public class HeaderUtilTest {
     void createFailureAlert_BasicTest_ReturnsProperHeader() {
         // given
         String name = "Failed to do something";
-        List<String> messages = Collections.singletonList(name);
+        List<String> messages = List.of(name);
 
         // when
         HttpHeaders headers = HeaderUtil.createFailureAlert(name);
 
         // then
-        assertEquals(1, headers.entrySet().size());
-        assertTrue(headers.containsKey(ERROR_HEADER));
+        assertEquals(1, headers.size());
+        assertTrue(headers.containsHeader(ERROR_HEADER));
         assertEquals(messages, headers.get(ERROR_HEADER));
     }
 
     private void checkResult(HttpHeaders headers, List<String> messages, List<String> params) {
-        assertEquals(2, headers.entrySet().size());
-        assertTrue(headers.containsKey(ALERT_HEADER));
-        assertTrue(headers.containsKey(PARAM_HEADER));
+        assertEquals(2, headers.size());
+        assertTrue(headers.containsHeader(ALERT_HEADER));
+        assertTrue(headers.containsHeader(PARAM_HEADER));
         assertEquals(messages, headers.get(ALERT_HEADER));
         assertEquals(params, headers.get(PARAM_HEADER));
     }

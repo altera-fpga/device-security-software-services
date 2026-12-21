@@ -40,7 +40,6 @@ NATIVE_LIB_VERSIONS = {
 
 # Python packages: {import_name: pip_package_name}
 REQUIRED_PYTHON_PACKAGES = {
-    "ecdsa":        "ecdsa>=0.13,<=0.18",
     "cryptography": "cryptography",
     "docopt":       "docopt>=0.6.2",
     "requests":     "requests>=2.28.0",

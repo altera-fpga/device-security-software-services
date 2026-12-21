@@ -58,8 +58,9 @@ public class TcbInfoMeasurementsAggregator {
         }
 
         if (!map.get(key).equals(value)) {
-            throw new IllegalArgumentException(String.format("TcbInfo measurement already exists but values mismatch."
-                + "%n TcbInfo measurement key: %s%nExisting value: %s%nNew value: %s", key, map.get(key), value));
+            throw new IllegalArgumentException(("TcbInfo measurement already exists but values mismatch."
+                + "%n TcbInfo measurement key: %s%nExisting value: %s%nNew value: %s")
+                .formatted(key, map.get(key), value));
         }
     }
 

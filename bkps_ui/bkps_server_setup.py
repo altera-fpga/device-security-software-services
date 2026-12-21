@@ -76,7 +76,7 @@ def setup_bouncycastle(cfg: Config) -> None:
     """Download the BouncyCastle JAR and write application-bouncycastle.yml (plus a bc profile copy)."""
     print_header("Setting Up BouncyCastle Security Provider")
 
-    bc_jar = os.path.join(cfg.bkps_dir, "libs-ext", "bcprov-jdk18on-1.78.1.jar")
+    bc_jar = os.path.join(cfg.bkps_dir, "libs-ext", "bcprov-jdk18on-1.86.jar")
     bc_yml = os.path.join(cfg.bkps_dir, "config", "application-bouncycastle.yml")
 
     if os.path.isfile(bc_jar) and os.path.isfile(bc_yml):
@@ -99,8 +99,8 @@ def setup_bouncycastle(cfg: Config) -> None:
             shutil.copy2(_override, bc_jar)
             print_success("BouncyCastle JAR copied from local override")
         else:
-            bc_url = "https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.78.1/bcprov-jdk18on-1.78.1.jar"
-            bc_name = "bcprov-jdk18on-1.78.1.jar"
+            bc_url = "https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.86/bcprov-jdk18on-1.86.jar"
+            bc_name = "bcprov-jdk18on-1.86.jar"
             downloaded = False
 
             if shutil.which("wget"):
@@ -718,7 +718,7 @@ def import_aes_key_to_bc_keystore(cfg, aes_hex: str, parent_step=None) -> None:
             f"Invalid AES hex key: must be exactly 64 hex characters, got {len(aes_hex)}"
         )
 
-    bc_jar = os.path.join(cfg.bkps_dir, "libs-ext", "bcprov-jdk18on-1.78.1.jar")
+    bc_jar = os.path.join(cfg.bkps_dir, "libs-ext", "bcprov-jdk18on-1.86.jar")
     if not os.path.isfile(bc_jar):
         raise RuntimeError(
             "BouncyCastle JAR not found. Run 'Setup BouncyCastle' first.\n"

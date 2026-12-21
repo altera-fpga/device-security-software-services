@@ -35,6 +35,6 @@ package com.intel.bkp.bkps.exception;
 public class DeviceChainVerificationFailedException extends ProvisioningGenericException {
 
     public DeviceChainVerificationFailedException(String details) {
-        super(String.format("Certificate chain verification failed - %s.", details));
+        super("Certificate chain verification failed - %s.".formatted(details));
     }
 }

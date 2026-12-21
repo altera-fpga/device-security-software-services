@@ -53,7 +53,7 @@ public class SystemConsoleNioClient extends TcpClient {
         log.trace("Full response: {}", fullResponse);
         final String processedResponse = processResponse(fullResponse);
         if (processedResponse.contains("error")) {
-            throw new TransportLayerException(String.format("SystemConsole responded with error: %s",
+            throw new TransportLayerException("SystemConsole responded with error: %s".formatted(
                 processedResponse));
         }
 

@@ -55,6 +55,6 @@ public class CommandLogger {
     }
 
     private static String getMessage(String value, CommandLoggerValues dataName, Class<?> callingClass) {
-        return String.format("Caller: %s, Name: %s, Data: %s", callingClass.getSimpleName(), dataName, value);
+        return "Caller: %s, Name: %s, Data: %s".formatted(callingClass.getSimpleName(), dataName, value);
     }
 }

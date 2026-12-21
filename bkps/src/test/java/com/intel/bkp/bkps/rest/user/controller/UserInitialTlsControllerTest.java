@@ -44,7 +44,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.test.web.servlet.request.MockMultipartHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.multipart.MultipartFile;
@@ -84,7 +84,7 @@ public class UserInitialTlsControllerTest {
         MockMultipartFile file = new MockMultipartFile("file", "file", MediaType.TEXT_PLAIN_VALUE, result);
 
         //when
-        final MockHttpServletRequestBuilder requestBuilder = MockMvcRequestBuilders
+        final MockMultipartHttpServletRequestBuilder requestBuilder = MockMvcRequestBuilders
             .multipart(UserResource.CREATE_USER, token)
             .file(file)
             .contentType(MediaType.MULTIPART_FORM_DATA);

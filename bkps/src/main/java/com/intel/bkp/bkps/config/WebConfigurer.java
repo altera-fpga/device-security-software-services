@@ -35,11 +35,11 @@ package com.intel.bkp.bkps.config;
 
 import com.intel.bkp.bkps.utils.H2ConfigurationHelper;
 import com.intel.bkp.core.utils.ProfileConstants;
-import io.undertow.UndertowOptions;
 import jakarta.servlet.ServletContext;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.web.embedded.undertow.UndertowServletWebServerFactory;
+import org.springframework.boot.web.server.ConfigurableWebServerFactory;
+import org.springframework.boot.web.server.Http2;
 import org.springframework.boot.web.server.WebServerFactory;
 import org.springframework.boot.web.server.WebServerFactoryCustomizer;
 import org.springframework.boot.web.servlet.ServletContextInitializer;
@@ -76,10 +76,10 @@ public class WebConfigurer implements ServletContextInitializer, WebServerFactor
      */
     @Override
     public void customize(WebServerFactory server) {
-        if (server instanceof UndertowServletWebServerFactory) {
-            ((UndertowServletWebServerFactory) server)
-                .addBuilderCustomizers(builder ->
-                    builder.setServerOption(UndertowOptions.ENABLE_HTTP2, true));
+        if (server instanceof ConfigurableWebServerFactory factory) {
+            final Http2 http2 = new Http2();
+            http2.setEnabled(true);
+            factory.setHttp2(http2);
         }
     }
 

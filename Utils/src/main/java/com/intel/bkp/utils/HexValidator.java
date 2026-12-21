@@ -34,10 +34,9 @@ package com.intel.bkp.utils;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
-import org.apache.commons.codec.DecoderException;
-import org.apache.commons.codec.binary.Hex;
 import org.apache.commons.lang3.StringUtils;
 
+import java.util.HexFormat;
 import java.util.List;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
@@ -49,8 +48,8 @@ public class HexValidator {
 
     public static boolean isValid(String value, List<Integer> allowedValues) {
         try {
-            return StringUtils.isNotBlank(value) && allowedValues.contains(Hex.decodeHex(value).length);
-        } catch (DecoderException e) {
+            return StringUtils.isNotBlank(value) && allowedValues.contains(HexFormat.of().parseHex(value).length);
+        } catch (IllegalArgumentException e) {
             return false;
         }
     }

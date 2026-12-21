@@ -43,6 +43,7 @@ import com.intel.bkp.bkps.rest.onboarding.model.PufActivateRequestDTO;
 import com.intel.bkp.bkps.rest.onboarding.model.PufActivateResponseDTO;
 import com.intel.bkp.bkps.rest.onboarding.service.OnboardingService;
 import com.intel.bkp.bkps.rest.provisioning.model.dto.ContextDTO;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -118,7 +119,7 @@ public class OnboardingControllerTestIT {
     private OnboardingService onboardingService;
 
     @Autowired
-    private MappingJackson2HttpMessageConverter jacksonMessageConverter;
+    private ObjectMapper objectMapper;
 
     @Autowired
     private PageableHandlerMethodArgumentResolver pageableArgumentResolver;
@@ -133,7 +134,7 @@ public class OnboardingControllerTestIT {
             .setCustomArgumentResolvers(pageableArgumentResolver)
             .setControllerAdvice(exceptionTranslator)
             .setConversionService(createFormattingConversionService())
-            .setMessageConverters(jacksonMessageConverter).build();
+            .setMessageConverters(new MappingJackson2HttpMessageConverter(objectMapper)).build();
     }
 
     @Test

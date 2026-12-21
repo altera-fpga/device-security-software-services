@@ -77,9 +77,9 @@ public class BasicConstraintsVerifier {
         } else if (CA_TRUE_PATHLENGTH_NONE == value) {
             return "CA=true, pathlength=None";
         } else if (value >= 0) {
-            return String.format("CA=true, pathlength=%d", value);
+            return "CA=true, pathlength=%d".formatted(value);
         } else {
-            return String.format("Unrecognized basic constraints value: %d", value);
+            return "Unrecognized basic constraints value: %d".formatted(value);
         }
     }
 }

@@ -53,8 +53,7 @@ public class ZipDiceParams extends DiceParams {
 
     @Override
     public String toString() {
-        return String.format(
-            "ZipDiceParams(SKI/PDI = %s, UID = %s (in Distribution Point format: %s), family = %s)",
+        return "ZipDiceParams(SKI/PDI = %s, UID = %s (in Distribution Point format: %s), family = %s)".formatted(
             getId(), getUidInLogsFormat(), getUid(), getFamily());
     }
 }

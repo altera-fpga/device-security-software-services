@@ -69,8 +69,7 @@ public class SpdmHeader {
     @Override
     public String toString() {
         final HexFormat hex = HexFormat.of();
-        return String.format(
-            "%s(SPDMVersion = 0x%s, RequestResponseCode = 0x%s (%s), Param1 = 0x%s, Param2 = 0x%s)",
+        return "%s(SPDMVersion = 0x%s, RequestResponseCode = 0x%s (%s), Param1 = 0x%s, Param2 = 0x%s)".formatted(
             this.getClass().getSimpleName(),
             hex.toHexDigits(spdmVersion),
             hex.toHexDigits(requestResponseCode),

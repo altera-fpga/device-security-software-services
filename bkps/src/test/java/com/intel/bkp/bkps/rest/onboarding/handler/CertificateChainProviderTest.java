@@ -60,7 +60,6 @@ import java.util.Optional;
 import java.util.stream.Stream;
 
 import static com.intel.bkp.utils.HexConverter.fromHex;
-import static java.util.Collections.emptyList;
 import static org.apache.commons.collections4.CollectionUtils.isEqualCollection;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -198,7 +197,7 @@ class CertificateChainProviderTest {
                 false);
 
             // then
-            assertTrue(isEqualCollection(expectedResult, result.orElse(emptyList()), new ArrayEquator()));
+            assertTrue(isEqualCollection(expectedResult, result.orElse(List.of()), new ArrayEquator()));
         }
     }
 

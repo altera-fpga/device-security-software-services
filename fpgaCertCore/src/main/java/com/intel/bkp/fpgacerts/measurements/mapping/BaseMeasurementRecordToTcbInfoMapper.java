@@ -93,6 +93,6 @@ public abstract class BaseMeasurementRecordToTcbInfoMapper<T>
     }
 
     private String getMeasurementOid(final SectionType sectionType) {
-        return String.format("%s.%d", MEASUREMENT_TYPES.getOid(), sectionType.getValue());
+        return "%s.%d".formatted(MEASUREMENT_TYPES.getOid(), sectionType.getValue());
     }
 }

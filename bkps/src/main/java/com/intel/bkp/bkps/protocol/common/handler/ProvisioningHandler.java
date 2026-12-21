@@ -64,6 +64,6 @@ public abstract class ProvisioningHandler {
     }
 
     protected String prepareLogEntry(String data) {
-        return String.format("[PROVISIONING] %s", data);
+        return "[PROVISIONING] %s".formatted(data);
     }
 }

@@ -114,7 +114,7 @@ public class ServiceRootCertificateService {
         final DynamicCertificate existingEntity = dynamicCertificateRepository.findByAlias(alias)
             .orElseThrow(() -> new BKPNotFoundException(
                 new CustomErrorCode(ErrorCodeMap.CERTIFICATE_FAILED_TO_REMOVE,
-                    String.format(ErrorCodeMap.CERTIFICATE_FAILED_TO_REMOVE.getExternalMessage(), alias))));
+                    ErrorCodeMap.CERTIFICATE_FAILED_TO_REMOVE.getExternalMessage().formatted(alias))));
         dynamicCertificateRepository.delete(existingEntity);
         try {
             if (x509TrustManagerFactory.exists(existingEntity.getAlias())) {

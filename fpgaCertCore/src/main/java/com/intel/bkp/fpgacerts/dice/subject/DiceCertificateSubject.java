@@ -142,7 +142,7 @@ public record DiceCertificateSubject(String companyName,
 
         @Override
         public String toString() {
-            return String.format("%s%s%s", type, TYPE_AND_VALUE_SEPARATOR, value);
+            return "%s%s%s".formatted(type, TYPE_AND_VALUE_SEPARATOR, value);
         }
 
         static Stream<Rdn> parseDomainName(String domainName) {
@@ -156,7 +156,7 @@ public record DiceCertificateSubject(String companyName,
             final var rdnParts = StringUtils.split(rdnString, TYPE_AND_VALUE_SEPARATOR);
             if (rdnParts.length != 2) {
                 throw new RuntimeException(
-                    String.format("Subject contains invalid RDN: '%s' that does not match format 'type%svalue'",
+                    "Subject contains invalid RDN: '%s' that does not match format 'type%svalue'".formatted(
                         rdnString, TYPE_AND_VALUE_SEPARATOR)
                 );
             }

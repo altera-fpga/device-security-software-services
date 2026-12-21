@@ -50,6 +50,6 @@ public class HashAlgVerifier extends TcbInfoFieldVerifierBase<FwIdField> {
 
     @Override
     protected String getExpected() {
-        return String.format("FwIdField with one of supported hashAlg OIDs: %s", FwidHashAlg.getSupported());
+        return "FwIdField with one of supported hashAlg OIDs: %s".formatted(FwidHashAlg.getSupported());
     }
 }

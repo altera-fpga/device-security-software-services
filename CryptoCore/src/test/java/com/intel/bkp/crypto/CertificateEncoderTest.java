@@ -101,7 +101,7 @@ public class CertificateEncoderTest {
     @Test
     void sanitizeChainPayloadBase64_SuccessfullyEncodesData() {
         // given
-        String testKey = String.format(INPUT_DATA, Base64.getEncoder().encodeToString(EXPECTED_BYTES));
+        String testKey = INPUT_DATA.formatted(Base64.getEncoder().encodeToString(EXPECTED_BYTES));
 
         // when
         final byte[] result = CertificateEncoder.sanitizeChainPayloadBase64(testKey);
@@ -114,7 +114,7 @@ public class CertificateEncoderTest {
     @Test
     void sanitizeChainPayloadHex_SuccessfullyEncodesData() {
         // given
-        String testKey = String.format(INPUT_DATA, toHex(EXPECTED_BYTES));
+        String testKey = INPUT_DATA.formatted(toHex(EXPECTED_BYTES));
 
         // when
         final byte[] result = CertificateEncoder.sanitizeChainPayloadHex(testKey);

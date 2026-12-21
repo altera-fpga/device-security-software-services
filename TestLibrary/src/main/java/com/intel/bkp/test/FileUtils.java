@@ -36,7 +36,6 @@ import com.intel.bkp.test.enumeration.ResourceDir;
 import com.intel.bkp.test.interfaces.IResourceDir;
 import com.intel.bkp.utils.PathUtils;
 import lombok.SneakyThrows;
-import org.apache.commons.io.IOUtils;
 
 import java.io.InputStream;
 import java.net.URI;
@@ -65,7 +64,7 @@ public class FileUtils {
     public static String loadFile(IResourceDir callback, String fileName) {
         final InputStream stream = FileUtils.class.getResourceAsStream(callback.buildPath(fileName));
         assert stream != null;
-        return IOUtils.toString(stream, StandardCharsets.UTF_8).trim();
+        return new String(stream.readAllBytes(), StandardCharsets.UTF_8).trim();
     }
 
     @SneakyThrows

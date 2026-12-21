@@ -54,6 +54,8 @@ import org.springframework.boot.ssl.SslStoreBundle;
 import org.springframework.context.annotation.Bean;
 import org.springframework.http.client.ClientHttpRequestFactory;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
+import org.springframework.http.converter.json.JacksonJsonHttpMessageConverter;
+import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 
@@ -90,10 +92,17 @@ public class RestTemplateFactory {
     @Bean(name = "distributionPointRestTemplate")
     public RestTemplate getRestTemplate() {
         try {
-            return new RestTemplate(clientHttpRequestFactory());
+            return useJackson2(new RestTemplate(clientHttpRequestFactory()));
         } catch (Exception e) {
             throw new BeanInitializationException("Failed to create distribution point rest template", e);
         }
+    }
+
+    @SuppressWarnings("removal")
+    private static RestTemplate useJackson2(RestTemplate restTemplate) {
+        restTemplate.getMessageConverters().replaceAll(converter ->
+            converter instanceof JacksonJsonHttpMessageConverter ? new MappingJackson2HttpMessageConverter() : converter);
+        return restTemplate;
     }
 
     private ClientHttpRequestFactory clientHttpRequestFactory()

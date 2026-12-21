@@ -37,7 +37,6 @@ import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import jakarta.validation.ValidatorFactory;
-import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -53,13 +52,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class BlackListDTOTest {
 
     private static final String VALID_STRING = "test";
-    private static final String INVALID_STRING = StringUtils.repeat("*", REQUEST_BODY_STRING_MAX_SIZE + 1);
+    private static final String INVALID_STRING = "*".repeat(REQUEST_BODY_STRING_MAX_SIZE + 1);
     private static final List<Integer> VALID_INTEGER_LIST = new ArrayList<>();
     private static final List<String> VALID_STRING_LIST = new ArrayList<>();
     private static final List<Integer> INVALID_INTEGER_LIST = Collections.nCopies(REQUEST_BODY_MAX_LIST_SIZE + 1, 0);
     private static final List<String> INVALID_STRING_LIST =
         Collections.nCopies(REQUEST_BODY_MAX_LIST_SIZE + 1, VALID_STRING);
-    private static final List<String> INVALID_STRING_LIST_CONTENT = Collections.singletonList(INVALID_STRING);
+    private static final List<String> INVALID_STRING_LIST_CONTENT = List.of(INVALID_STRING);
 
     private Validator validator;
 

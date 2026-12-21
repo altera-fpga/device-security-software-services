@@ -32,14 +32,13 @@
 
 package com.intel.bkp.crypto.provider;
 
-import org.bouncycastle.util.encoders.Hex;
-
 import java.security.InvalidKeyException;
 import java.security.InvalidParameterException;
 import java.security.PrivateKey;
 import java.security.PublicKey;
 import java.security.SignatureException;
 import java.security.SignatureSpi;
+import java.util.HexFormat;
 
 public class Sha384WithEcdsa extends SignatureSpi {
     @Override
@@ -101,7 +100,7 @@ public class Sha384WithEcdsa extends SignatureSpi {
                     + "a21336e43281d87a445110c2033240f1571707235c81055bcc33c6251c0b3a3529411dfe46ffbbae88bc063606fab7fa"
                     + "378bfd0a8a4cd2451817e632b0ba7edba4e509d31359b209484085";
 
-            return Hex.decode(certificateHexString);
+            return HexFormat.of().parseHex(certificateHexString);
         }
     }
 

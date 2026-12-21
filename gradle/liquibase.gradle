@@ -60,7 +60,7 @@ def liquibaseCommand(command) {
             main = "liquibase.integration.commandline.Main"
 
             args "--changeLogFile=src/main/resources/config/liquibase/${file.name}"
-            args "--referenceUrl=hibernate:spring:com.intel.bkp.domain?dialect=org.hibernate.dialect.PostgreSQLDialect&hibernate.implicit_naming_strategy=org.springframework.boot.orm.jpa.hibernate.SpringImplicitNamingStrategy"
+            args "--referenceUrl=hibernate:spring:com.intel.bkp.domain?dialect=org.hibernate.dialect.PostgreSQLDialect&hibernate.implicit_naming_strategy=org.springframework.boot.hibernate.SpringImplicitNamingStrategy"
             args "--username=${project.name}"
             args "--password="
             args "--contexts=aws"

@@ -44,7 +44,7 @@ public class SetAuthorityFamilyNotSupported extends BKPBadRequestException {
 
     public SetAuthorityFamilyNotSupported(List<Family> supported, Family providedFamily) {
         super(new CustomErrorCode(FAMILY_NOT_SUPPORTED_FOR_SET_AUTHORITY,
-                String.format(FAMILY_NOT_SUPPORTED_FOR_SET_AUTHORITY.getExternalMessage(),
+                FAMILY_NOT_SUPPORTED_FOR_SET_AUTHORITY.getExternalMessage().formatted(
                     supported.stream().map(Family::getFamilyName).toList())),
             "Provided Family: " + providedFamily.getFamilyName());
     }

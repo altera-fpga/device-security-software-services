@@ -35,6 +35,7 @@ package com.intel.bkp.bkps.rest.errors;
 import com.intel.bkp.bkps.BkpsApp;
 import com.intel.bkp.bkps.rest.errors.enums.ErrorCodeMap;
 import com.intel.bkp.core.security.ISecurityProvider;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -68,7 +69,7 @@ public class ApplicationExceptionImpHandlerTestIT {
     private ApplicationExceptionHandler applicationExceptionHandler;
 
     @Autowired
-    private MappingJackson2HttpMessageConverter jacksonMessageConverter;
+    private ObjectMapper objectMapper;
 
     @MockitoBean
     private ISecurityProvider securityService;
@@ -79,7 +80,7 @@ public class ApplicationExceptionImpHandlerTestIT {
     void setup() {
         mockMvc = MockMvcBuilders.standaloneSetup(controller)
             .setControllerAdvice(applicationExceptionHandler)
-            .setMessageConverters(jacksonMessageConverter)
+            .setMessageConverters(new MappingJackson2HttpMessageConverter(objectMapper))
             .build();
     }
 

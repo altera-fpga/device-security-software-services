@@ -34,6 +34,6 @@ package com.intel.bkp.fpgacerts.exceptions;
 
 public class InvalidDiceCertificateSubjectException extends RuntimeException {
     public InvalidDiceCertificateSubjectException(String subject) {
-        super(String.format("Subject is invalid: %s", subject));
+        super("Subject is invalid: %s".formatted(subject));
     }
 }

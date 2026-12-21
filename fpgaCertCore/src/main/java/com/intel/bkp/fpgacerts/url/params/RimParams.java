@@ -43,6 +43,6 @@ public record RimParams(String ski, String familyName) {
 
     @Override
     public String toString() {
-        return String.format("RimParams(SKI = %s, FAMILY_NAME = %s)", ski(), familyName());
+        return "RimParams(SKI = %s, FAMILY_NAME = %s)".formatted(ski(), familyName());
     }
 }

@@ -55,6 +55,6 @@ public enum StorageType {
             .filter(type -> type.getType().byteValue() == value)
             .findFirst()
             .orElseThrow(
-                () -> new IllegalArgumentException(String.format("Cannot cast value %s to any Storage Type", value)));
+                () -> new IllegalArgumentException("Cannot cast value %s to any Storage Type".formatted(value)));
     }
 }

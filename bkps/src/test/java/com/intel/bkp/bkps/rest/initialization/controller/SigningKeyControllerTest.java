@@ -33,8 +33,11 @@
 package com.intel.bkp.bkps.rest.initialization.controller;
 
 
+import com.intel.bkp.bkps.rest.errors.ApplicationExceptionHandler;
+import com.intel.bkp.bkps.rest.errors.enums.ErrorCodeMap;
 import com.intel.bkp.bkps.rest.initialization.InitializationResource;
 import com.intel.bkp.bkps.rest.initialization.service.SigningKeyService;
+import com.intel.bkp.core.utils.ApplicationConstants;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -44,7 +47,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.test.web.servlet.request.MockMultipartHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
@@ -55,8 +58,10 @@ import java.nio.charset.StandardCharsets;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @ExtendWith(MockitoExtension.class)
@@ -87,7 +92,7 @@ public class SigningKeyControllerTest {
         InputStream result = new ByteArrayInputStream(testCertificate.getBytes(StandardCharsets.UTF_8));
         MockMultipartFile file = new MockMultipartFile("file", "file", MediaType.TEXT_PLAIN_VALUE, result);
 
-        final MockHttpServletRequestBuilder requestBuilder = MockMvcRequestBuilders
+        final MockMultipartHttpServletRequestBuilder requestBuilder = MockMvcRequestBuilders
             .multipart(endpoint)
             .file(file)
             .contentType(MediaType.MULTIPART_FORM_DATA);
@@ -97,6 +102,22 @@ public class SigningKeyControllerTest {
 
         // then
         verify(signingKeyService).addRootSigningPublicKey(anyString());
+    }
+
+    @Test
+    void createRootSigningPublicKey_RejectsOversizedFile() throws Exception {
+        MockMvc validatingMvc = MockMvcBuilders.standaloneSetup(signingKeyController)
+            .setControllerAdvice(new ApplicationExceptionHandler())
+            .build();
+        byte[] oversized = new byte[ApplicationConstants.REQUEST_BODY_STRING_MAX_SIZE + 1];
+        MockMultipartFile file = new MockMultipartFile("file", "file.pem", MediaType.TEXT_PLAIN_VALUE, oversized);
+        String endpoint = InitializationResource.INIT_NODE + InitializationResource.ROOT_SIGNING_KEY;
+
+        validatingMvc.perform(MockMvcRequestBuilders.multipart(endpoint).file(file))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.status.code").value(ErrorCodeMap.INVALID_FIELDS_IN_PAYLOAD.getCode()));
+
+        verifyNoInteractions(signingKeyService);
     }
 
     @Test
@@ -143,17 +164,16 @@ public class SigningKeyControllerTest {
     @Test
     void uploadSigningKey_InvokesProperMethod() throws Exception {
         // given
-        String testCertificate = "test";
+        byte[] testCertificate = "test".getBytes(StandardCharsets.UTF_8);
 
         // when
         String endpoint = InitializationResource.INIT_NODE + InitializationResource.SIGNING_KEY_UPLOAD;
-        InputStream result = new ByteArrayInputStream(testCertificate.getBytes(StandardCharsets.UTF_8));
         MockMultipartFile singleChainFile =
-            new MockMultipartFile("singleRootChain", "singleRootChain", MediaType.TEXT_PLAIN_VALUE, result);
+            new MockMultipartFile("singleRootChain", "singleRootChain", MediaType.TEXT_PLAIN_VALUE, testCertificate);
         MockMultipartFile multiChainFile =
-            new MockMultipartFile("multiRootChain", "multiRootChain", MediaType.TEXT_PLAIN_VALUE, result);
+            new MockMultipartFile("multiRootChain", "multiRootChain", MediaType.TEXT_PLAIN_VALUE, testCertificate);
 
-        final MockHttpServletRequestBuilder requestBuilder = MockMvcRequestBuilders
+        final MockMultipartHttpServletRequestBuilder requestBuilder = MockMvcRequestBuilders
             .multipart(endpoint, SIGNING_KEY_ID)
             .file(singleChainFile)
             .file(multiChainFile)

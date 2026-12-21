@@ -32,7 +32,6 @@
 
 package com.intel.bkp.command.messages.utils;
 
-import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.Test;
 
 import static com.intel.bkp.command.messages.utils.AssetLoggingUtils.COULD_NOT_PRINT;
@@ -44,7 +43,7 @@ class AssetLoggingUtilsTest {
     @Test
     void getHiddenAsset_Success() {
         // given
-        String asset = StringUtils.repeat("00", SHA384_LEN);
+        String asset = "00".repeat(SHA384_LEN);
 
         // when
         String result = AssetLoggingUtils.getHiddenAsset(asset);

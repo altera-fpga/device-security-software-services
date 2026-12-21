@@ -237,7 +237,7 @@ class RestartStateTests(unittest.TestCase):
             (config / "application-bouncycastle.yml").write_text(
                 "application: {}\n", encoding="utf-8"
             )
-            (libs / "bcprov-jdk18on-1.78.1.jar").write_bytes(b"bc")
+            (libs / "bcprov-jdk18on-1.86.jar").write_bytes(b"bc")
 
             cfg = SimpleNamespace(
                 bkps_dir=str(project),

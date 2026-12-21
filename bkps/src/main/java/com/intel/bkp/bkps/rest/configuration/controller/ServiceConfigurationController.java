@@ -52,7 +52,6 @@ import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -74,7 +73,6 @@ import static com.intel.bkp.bkps.rest.configuration.ConfigurationResource.CONFIG
  * REST controller for managing ServiceConfiguration.
  */
 @RestController
-@Validated
 @RequestMapping(ConfigurationResource.CONFIG_NODE)
 @AllArgsConstructor(access = AccessLevel.PACKAGE)
 @Slf4j

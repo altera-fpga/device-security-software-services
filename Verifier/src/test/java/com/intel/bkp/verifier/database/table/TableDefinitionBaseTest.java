@@ -76,7 +76,7 @@ class TableDefinitionBaseTest {
         final String result = sut.getSelectSQL();
 
         // then
-        assertEquals(String.format("SELECT * FROM %s", TABLE_NAME), result);
+        assertEquals("SELECT * FROM %s".formatted(TABLE_NAME), result);
     }
 
     @Test
@@ -85,7 +85,7 @@ class TableDefinitionBaseTest {
         final String result = sut.getTableDefinition();
 
         // then
-        assertEquals(String.format("CREATE TABLE IF NOT EXISTS %s (%s)", TABLE_NAME, COLUMN),
+        assertEquals("CREATE TABLE IF NOT EXISTS %s (%s)".formatted(TABLE_NAME, COLUMN),
             result);
     }
 
@@ -95,7 +95,7 @@ class TableDefinitionBaseTest {
         final String result = sut.getInsertSQL();
 
         // then
-        assertEquals(String.format("REPLACE INTO %s (%s) VALUES (?)", TABLE_NAME, COLUMN),
+        assertEquals("REPLACE INTO %s (%s) VALUES (?)".formatted(TABLE_NAME, COLUMN),
             result);
     }
 }

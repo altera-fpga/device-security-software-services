@@ -43,7 +43,7 @@ public class InvalidEfuseResponseFromM2Exception extends ProvisioningGenericExce
     }
 
     public InvalidEfuseResponseFromM2Exception(byte[] expected, byte[] actual) {
-        super(String.format("Invalid Efuse response from M2 Message. Expected: %s, Actual: %s",
+        super("Invalid Efuse response from M2 Message. Expected: %s, Actual: %s".formatted(
             toHex(expected), toHex(actual)));
     }
 }

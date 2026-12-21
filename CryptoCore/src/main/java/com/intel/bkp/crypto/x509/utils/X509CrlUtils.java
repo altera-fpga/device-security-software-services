@@ -48,9 +48,9 @@ import java.math.BigInteger;
 import java.security.cert.CRLException;
 import java.security.cert.X509CRL;
 import java.security.cert.X509CRLEntry;
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -82,7 +82,7 @@ public class X509CrlUtils {
     public static Stream<? extends X509CRLEntry> getX509CRLEntries(X509CRL crl) {
         return Optional
             .ofNullable(crl.getRevokedCertificates())
-            .orElse(Collections.emptySet())
+            .orElse(Set.of())
             .stream();
     }
 

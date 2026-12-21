@@ -1,15 +1,15 @@
 
 # WORKLOAD dependency list
 ## Dependency License Report
-_2026-09-03 09:18:46 UTC_
+_2026-12-21 05:51:55 UTC_
 ## Apache License 2.0
 
-**1** **Group:** `io.swagger.core.v3` **Name:** `swagger-annotations` **Version:** `2.2.52` 
+**1** **Group:** `io.swagger.core.v3` **Name:** `swagger-annotations` **Version:** `2.2.53` 
 > - **Manifest Project URL**: [https://github.com/swagger-api/swagger-core/modules/swagger-annotations](https://github.com/swagger-api/swagger-core/modules/swagger-annotations)
 > - **Manifest License**: "Apache License 2.0";link="http://www.apache.org/licenses/LICENSE-2.0.html" (Not Packaged)
 > - **POM License**: Apache License 2.0 - [http://www.apache.org/licenses/LICENSE-2.0.html](http://www.apache.org/licenses/LICENSE-2.0.html)
-> - **Embedded license files**: [swagger-annotations-2.2.52.jar/META-INF/LICENSE](swagger-annotations-2.2.52.jar/META-INF/LICENSE) 
-    - [swagger-annotations-2.2.52.jar/META-INF/NOTICE](swagger-annotations-2.2.52.jar/META-INF/NOTICE)
+> - **Embedded license files**: [swagger-annotations-2.2.53.jar/META-INF/LICENSE](swagger-annotations-2.2.53.jar/META-INF/LICENSE) 
+    - [swagger-annotations-2.2.53.jar/META-INF/NOTICE](swagger-annotations-2.2.53.jar/META-INF/NOTICE)
 
 **2** **Group:** `jakarta.validation` **Name:** `jakarta.validation-api` **Version:** `3.1.0` 
 > - **Manifest Project URL**: [https://www.eclipse.org](https://www.eclipse.org)
@@ -20,27 +20,27 @@ _2026-09-03 09:18:46 UTC_
 
 ## Apache License, Version 2.0
 
-**3** **Group:** `com.fasterxml.jackson.core` **Name:** `jackson-core` **Version:** `2.22.1` 
+**3** **Group:** `com.fasterxml.jackson.core` **Name:** `jackson-core` **Version:** `2.22.4` 
 > - **Project URL**: [https://github.com/FasterXML/jackson-core](https://github.com/FasterXML/jackson-core)
 > - **POM License**: Apache License, Version 2.0 - [http://www.apache.org/licenses/LICENSE-2.0.txt](http://www.apache.org/licenses/LICENSE-2.0.txt)
 > - **POM License**: The Apache Software License, Version 2.0 - [https://www.apache.org/licenses/LICENSE-2.0.txt](https://www.apache.org/licenses/LICENSE-2.0.txt)
-> - **Embedded license files**: [jackson-core-2.22.1.jar/META-INF/LICENSE](jackson-core-2.22.1.jar/META-INF/LICENSE) 
-    - [jackson-core-2.22.1.jar/META-INF/NOTICE](jackson-core-2.22.1.jar/META-INF/NOTICE)
+> - **Embedded license files**: [jackson-core-2.22.4.jar/META-INF/LICENSE](jackson-core-2.22.4.jar/META-INF/LICENSE) 
+    - [jackson-core-2.22.4.jar/META-INF/NOTICE](jackson-core-2.22.4.jar/META-INF/NOTICE)
 
-**4** **Group:** `com.fasterxml.jackson.core` **Name:** `jackson-databind` **Version:** `2.22.1` 
+**4** **Group:** `com.fasterxml.jackson.core` **Name:** `jackson-databind` **Version:** `2.22.4` 
 > - **Project URL**: [https://github.com/FasterXML/jackson](https://github.com/FasterXML/jackson)
 > - **POM License**: Apache License, Version 2.0 - [http://www.apache.org/licenses/LICENSE-2.0.txt](http://www.apache.org/licenses/LICENSE-2.0.txt)
 > - **POM License**: The Apache Software License, Version 2.0 - [https://www.apache.org/licenses/LICENSE-2.0.txt](https://www.apache.org/licenses/LICENSE-2.0.txt)
-> - **Embedded license files**: [jackson-databind-2.22.1.jar/META-INF/LICENSE](jackson-databind-2.22.1.jar/META-INF/LICENSE) 
-    - [jackson-databind-2.22.1.jar/META-INF/NOTICE](jackson-databind-2.22.1.jar/META-INF/NOTICE)
+> - **Embedded license files**: [jackson-databind-2.22.4.jar/META-INF/LICENSE](jackson-databind-2.22.4.jar/META-INF/LICENSE) 
+    - [jackson-databind-2.22.4.jar/META-INF/NOTICE](jackson-databind-2.22.4.jar/META-INF/NOTICE)
 
 **5** **Group:** `dev.failsafe` **Name:** `failsafe` **Version:** `3.3.2` 
 > - **POM License**: Apache License, Version 2.0 - [http://apache.org/licenses/LICENSE-2.0](http://apache.org/licenses/LICENSE-2.0)
 
-**6** **Group:** `org.apache.httpcomponents.client5` **Name:** `httpclient5` **Version:** `5.6.2` 
+**6** **Group:** `org.apache.httpcomponents.client5` **Name:** `httpclient5` **Version:** `5.6.3` 
 > - **POM License**: Apache License, Version 2.0 - [https://www.apache.org/licenses/LICENSE-2.0.txt](https://www.apache.org/licenses/LICENSE-2.0.txt)
-> - **Embedded license files**: [httpclient5-5.6.2.jar/META-INF/LICENSE](httpclient5-5.6.2.jar/META-INF/LICENSE) 
-    - [httpclient5-5.6.2.jar/META-INF/NOTICE](httpclient5-5.6.2.jar/META-INF/NOTICE)
+> - **Embedded license files**: [httpclient5-5.6.3.jar/META-INF/LICENSE](httpclient5-5.6.3.jar/META-INF/LICENSE) 
+    - [httpclient5-5.6.3.jar/META-INF/NOTICE](httpclient5-5.6.3.jar/META-INF/NOTICE)
 
 **7** **Group:** `org.apache.httpcomponents.core5` **Name:** `httpcore5` **Version:** `5.4.3` 
 > - **POM License**: Apache License, Version 2.0 - [https://www.apache.org/licenses/LICENSE-2.0.txt](https://www.apache.org/licenses/LICENSE-2.0.txt)
@@ -60,11 +60,11 @@ _2026-09-03 09:18:46 UTC_
 > - **Embedded license files**: [commons-cli-1.11.0.jar/META-INF/LICENSE.txt](commons-cli-1.11.0.jar/META-INF/LICENSE.txt) 
     - [commons-cli-1.11.0.jar/META-INF/NOTICE.txt](commons-cli-1.11.0.jar/META-INF/NOTICE.txt)
 
-**10** **Group:** `commons-codec` **Name:** `commons-codec` **Version:** `1.22.0` 
+**10** **Group:** `commons-codec` **Name:** `commons-codec` **Version:** `1.23.0` 
 > - **Project URL**: [https://commons.apache.org/proper/commons-codec/](https://commons.apache.org/proper/commons-codec/)
 > - **POM License**: Apache-2.0 - [https://www.apache.org/licenses/LICENSE-2.0.txt](https://www.apache.org/licenses/LICENSE-2.0.txt)
-> - **Embedded license files**: [commons-codec-1.22.0.jar/META-INF/LICENSE.txt](commons-codec-1.22.0.jar/META-INF/LICENSE.txt) 
-    - [commons-codec-1.22.0.jar/META-INF/NOTICE.txt](commons-codec-1.22.0.jar/META-INF/NOTICE.txt)
+> - **Embedded license files**: [commons-codec-1.23.0.jar/META-INF/LICENSE.txt](commons-codec-1.23.0.jar/META-INF/LICENSE.txt) 
+    - [commons-codec-1.23.0.jar/META-INF/NOTICE.txt](commons-codec-1.23.0.jar/META-INF/NOTICE.txt)
 
 **11** **Group:** `commons-dbutils` **Name:** `commons-dbutils` **Version:** `1.8.1` 
 > - **Project URL**: [https://commons.apache.org/proper/commons-dbutils/](https://commons.apache.org/proper/commons-dbutils/)
@@ -84,11 +84,11 @@ _2026-09-03 09:18:46 UTC_
 > - **POM License**: LGPL-2.1-or-later - [https://www.gnu.org/licenses/old-licenses/lgpl-2.1](https://www.gnu.org/licenses/old-licenses/lgpl-2.1)
 > - **Embedded license files**: [jna-5.19.1.jar/META-INF/LICENSE](jna-5.19.1.jar/META-INF/LICENSE)
 
-**14** **Group:** `org.apache.commons` **Name:** `commons-lang3` **Version:** `3.20.0` 
+**14** **Group:** `org.apache.commons` **Name:** `commons-lang3` **Version:** `3.22.0` 
 > - **Project URL**: [https://commons.apache.org/proper/commons-lang/](https://commons.apache.org/proper/commons-lang/)
 > - **POM License**: Apache-2.0 - [https://www.apache.org/licenses/LICENSE-2.0.txt](https://www.apache.org/licenses/LICENSE-2.0.txt)
-> - **Embedded license files**: [commons-lang3-3.20.0.jar/META-INF/LICENSE.txt](commons-lang3-3.20.0.jar/META-INF/LICENSE.txt) 
-    - [commons-lang3-3.20.0.jar/META-INF/NOTICE.txt](commons-lang3-3.20.0.jar/META-INF/NOTICE.txt)
+> - **Embedded license files**: [commons-lang3-3.22.0.jar/META-INF/LICENSE.txt](commons-lang3-3.22.0.jar/META-INF/LICENSE.txt) 
+    - [commons-lang3-3.22.0.jar/META-INF/NOTICE.txt](commons-lang3-3.22.0.jar/META-INF/NOTICE.txt)
 
 **15** **Group:** `org.apache.commons` **Name:** `commons-text` **Version:** `1.15.0` 
 > - **Project URL**: [https://commons.apache.org/proper/commons-text](https://commons.apache.org/proper/commons-text)
@@ -98,17 +98,20 @@ _2026-09-03 09:18:46 UTC_
 
 ## Bouncy Castle Licence
 
-**16** **Group:** `org.bouncycastle` **Name:** `bcpkix-jdk18on` **Version:** `1.77` 
-> - **POM Project URL**: [https://www.bouncycastle.org/java.html](https://www.bouncycastle.org/java.html)
+**16** **Group:** `org.bouncycastle` **Name:** `bcpkix-jdk18on` **Version:** `1.86` 
+> - **POM Project URL**: [https://www.bouncycastle.org/download/bouncy-castle-java/](https://www.bouncycastle.org/download/bouncy-castle-java/)
 > - **POM License**: Bouncy Castle Licence - [https://www.bouncycastle.org/licence.html](https://www.bouncycastle.org/licence.html)
+> - **Embedded license files**: [bcpkix-jdk18on-1.86.jar/META-INF/LICENSE.md](bcpkix-jdk18on-1.86.jar/META-INF/LICENSE.md)
 
-**17** **Group:** `org.bouncycastle` **Name:** `bcprov-jdk18on` **Version:** `1.77` 
-> - **POM Project URL**: [https://www.bouncycastle.org/java.html](https://www.bouncycastle.org/java.html)
+**17** **Group:** `org.bouncycastle` **Name:** `bcprov-jdk18on` **Version:** `1.86` 
+> - **POM Project URL**: [https://www.bouncycastle.org/download/bouncy-castle-java/](https://www.bouncycastle.org/download/bouncy-castle-java/)
 > - **POM License**: Bouncy Castle Licence - [https://www.bouncycastle.org/licence.html](https://www.bouncycastle.org/licence.html)
+> - **Embedded license files**: [bcprov-jdk18on-1.86.jar/META-INF/LICENSE.md](bcprov-jdk18on-1.86.jar/META-INF/LICENSE.md)
 
-**18** **Group:** `org.bouncycastle` **Name:** `bcutil-jdk18on` **Version:** `1.77` 
-> - **POM Project URL**: [https://www.bouncycastle.org/java.html](https://www.bouncycastle.org/java.html)
+**18** **Group:** `org.bouncycastle` **Name:** `bcutil-jdk18on` **Version:** `1.86` 
+> - **POM Project URL**: [https://www.bouncycastle.org/download/bouncy-castle-java/](https://www.bouncycastle.org/download/bouncy-castle-java/)
 > - **POM License**: Bouncy Castle Licence - [https://www.bouncycastle.org/licence.html](https://www.bouncycastle.org/licence.html)
+> - **Embedded license files**: [bcutil-jdk18on-1.86.jar/META-INF/LICENSE.md](bcutil-jdk18on-1.86.jar/META-INF/LICENSE.md)
 
 ## CC0 Universal
 
@@ -124,12 +127,12 @@ _2026-09-03 09:18:46 UTC_
 
 ## EPL-2.0
 
-**21** **Group:** `ch.qos.logback` **Name:** `logback-classic` **Version:** `1.5.38` 
+**21** **Group:** `ch.qos.logback` **Name:** `logback-classic` **Version:** `1.6.7` 
 > - **Manifest Project URL**: [http://www.qos.ch](http://www.qos.ch)
 > - **POM License**: EPL-2.0 - [https://www.eclipse.org/legal/epl-v20.html](https://www.eclipse.org/legal/epl-v20.html)
 > - **POM License**: LGPL-2.1-only - [https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html)
 
-**22** **Group:** `ch.qos.logback` **Name:** `logback-core` **Version:** `1.5.38` 
+**22** **Group:** `ch.qos.logback` **Name:** `logback-core` **Version:** `1.6.7` 
 > - **Manifest Project URL**: [http://www.qos.ch](http://www.qos.ch)
 > - **POM License**: EPL-2.0 - [https://www.eclipse.org/legal/epl-v20.html](https://www.eclipse.org/legal/epl-v20.html)
 > - **POM License**: LGPL-2.1-only - [https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html)
@@ -147,6 +150,7 @@ _2026-09-03 09:18:46 UTC_
 
 **24** **Group:** `com.intel.bkp.verifier` **Name:** `Verifier` **Version:** `unspecified` 
 > - **Embedded license files**: [Verifier-unspecified.jar/META-INF/LICENSE](Verifier-unspecified.jar/META-INF/LICENSE) 
+    - [Verifier-unspecified.jar/META-INF/LICENSE.md](Verifier-unspecified.jar/META-INF/LICENSE.md) 
     - [Verifier-unspecified.jar/META-INF/LICENSE.txt](Verifier-unspecified.jar/META-INF/LICENSE.txt) 
     - [Verifier-unspecified.jar/META-INF/NOTICE](Verifier-unspecified.jar/META-INF/NOTICE) 
     - [Verifier-unspecified.jar/META-INF/NOTICE.txt](Verifier-unspecified.jar/META-INF/NOTICE.txt) 
@@ -164,12 +168,12 @@ _2026-09-03 09:18:46 UTC_
 
 ## LGPL-2.1-only
 
-**26** **Group:** `ch.qos.logback` **Name:** `logback-classic` **Version:** `1.5.38` 
+**26** **Group:** `ch.qos.logback` **Name:** `logback-classic` **Version:** `1.6.7` 
 > - **Manifest Project URL**: [http://www.qos.ch](http://www.qos.ch)
 > - **POM License**: EPL-2.0 - [https://www.eclipse.org/legal/epl-v20.html](https://www.eclipse.org/legal/epl-v20.html)
 > - **POM License**: LGPL-2.1-only - [https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html)
 
-**27** **Group:** `ch.qos.logback` **Name:** `logback-core` **Version:** `1.5.38` 
+**27** **Group:** `ch.qos.logback` **Name:** `logback-core` **Version:** `1.6.7` 
 > - **Manifest Project URL**: [http://www.qos.ch](http://www.qos.ch)
 > - **POM License**: EPL-2.0 - [https://www.eclipse.org/legal/epl-v20.html](https://www.eclipse.org/legal/epl-v20.html)
 > - **POM License**: LGPL-2.1-only - [https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html)
@@ -184,38 +188,38 @@ _2026-09-03 09:18:46 UTC_
 
 ## MIT
 
-**29** **Group:** `org.slf4j` **Name:** `slf4j-api` **Version:** `2.0.18` 
+**29** **Group:** `org.slf4j` **Name:** `slf4j-api` **Version:** `2.0.19` 
 > - **Project URL**: [http://www.slf4j.org](http://www.slf4j.org)
 > - **POM License**: MIT - [https://opensource.org/license/mit](https://opensource.org/license/mit)
-> - **Embedded license files**: [slf4j-api-2.0.18.jar/META-INF/LICENSE.txt](slf4j-api-2.0.18.jar/META-INF/LICENSE.txt)
+> - **Embedded license files**: [slf4j-api-2.0.19.jar/META-INF/LICENSE.txt](slf4j-api-2.0.19.jar/META-INF/LICENSE.txt)
 
 ## The Apache Software License, Version 2.0
 
-**30** **Group:** `com.fasterxml.jackson.core` **Name:** `jackson-annotations` **Version:** `2.22` 
+**30** **Group:** `com.fasterxml.jackson.core` **Name:** `jackson-annotations` **Version:** `2.23` 
 > - **Project URL**: [https://github.com/FasterXML/jackson](https://github.com/FasterXML/jackson)
 > - **POM License**: The Apache Software License, Version 2.0 - [https://www.apache.org/licenses/LICENSE-2.0.txt](https://www.apache.org/licenses/LICENSE-2.0.txt)
-> - **Embedded license files**: [jackson-annotations-2.22.jar/META-INF/LICENSE](jackson-annotations-2.22.jar/META-INF/LICENSE) 
-    - [jackson-annotations-2.22.jar/META-INF/NOTICE](jackson-annotations-2.22.jar/META-INF/NOTICE)
+> - **Embedded license files**: [jackson-annotations-2.23.jar/META-INF/LICENSE](jackson-annotations-2.23.jar/META-INF/LICENSE) 
+    - [jackson-annotations-2.23.jar/META-INF/NOTICE](jackson-annotations-2.23.jar/META-INF/NOTICE)
 
-**31** **Group:** `com.fasterxml.jackson.core` **Name:** `jackson-core` **Version:** `2.22.1` 
+**31** **Group:** `com.fasterxml.jackson.core` **Name:** `jackson-core` **Version:** `2.22.4` 
 > - **Project URL**: [https://github.com/FasterXML/jackson-core](https://github.com/FasterXML/jackson-core)
 > - **POM License**: Apache License, Version 2.0 - [http://www.apache.org/licenses/LICENSE-2.0.txt](http://www.apache.org/licenses/LICENSE-2.0.txt)
 > - **POM License**: The Apache Software License, Version 2.0 - [https://www.apache.org/licenses/LICENSE-2.0.txt](https://www.apache.org/licenses/LICENSE-2.0.txt)
-> - **Embedded license files**: [jackson-core-2.22.1.jar/META-INF/LICENSE](jackson-core-2.22.1.jar/META-INF/LICENSE) 
-    - [jackson-core-2.22.1.jar/META-INF/NOTICE](jackson-core-2.22.1.jar/META-INF/NOTICE)
+> - **Embedded license files**: [jackson-core-2.22.4.jar/META-INF/LICENSE](jackson-core-2.22.4.jar/META-INF/LICENSE) 
+    - [jackson-core-2.22.4.jar/META-INF/NOTICE](jackson-core-2.22.4.jar/META-INF/NOTICE)
 
-**32** **Group:** `com.fasterxml.jackson.core` **Name:** `jackson-databind` **Version:** `2.22.1` 
+**32** **Group:** `com.fasterxml.jackson.core` **Name:** `jackson-databind` **Version:** `2.22.4` 
 > - **Project URL**: [https://github.com/FasterXML/jackson](https://github.com/FasterXML/jackson)
 > - **POM License**: Apache License, Version 2.0 - [http://www.apache.org/licenses/LICENSE-2.0.txt](http://www.apache.org/licenses/LICENSE-2.0.txt)
 > - **POM License**: The Apache Software License, Version 2.0 - [https://www.apache.org/licenses/LICENSE-2.0.txt](https://www.apache.org/licenses/LICENSE-2.0.txt)
-> - **Embedded license files**: [jackson-databind-2.22.1.jar/META-INF/LICENSE](jackson-databind-2.22.1.jar/META-INF/LICENSE) 
-    - [jackson-databind-2.22.1.jar/META-INF/NOTICE](jackson-databind-2.22.1.jar/META-INF/NOTICE)
+> - **Embedded license files**: [jackson-databind-2.22.4.jar/META-INF/LICENSE](jackson-databind-2.22.4.jar/META-INF/LICENSE) 
+    - [jackson-databind-2.22.4.jar/META-INF/NOTICE](jackson-databind-2.22.4.jar/META-INF/NOTICE)
 
-**33** **Group:** `org.xerial` **Name:** `sqlite-jdbc` **Version:** `3.53.2.0` 
+**33** **Group:** `org.xerial` **Name:** `sqlite-jdbc` **Version:** `3.54.1.0` 
 > - **POM Project URL**: [https://github.com/xerial/sqlite-jdbc](https://github.com/xerial/sqlite-jdbc)
 > - **POM License**: The Apache Software License, Version 2.0 - [https://www.apache.org/licenses/LICENSE-2.0.txt](https://www.apache.org/licenses/LICENSE-2.0.txt)
-> - **Embedded license files**: [sqlite-jdbc-3.53.2.0.jar/META-INF/maven/org.xerial/sqlite-jdbc/LICENSE](sqlite-jdbc-3.53.2.0.jar/META-INF/maven/org.xerial/sqlite-jdbc/LICENSE) 
-    - [sqlite-jdbc-3.53.2.0.jar/META-INF/maven/org.xerial/sqlite-jdbc/LICENSE.zentus](sqlite-jdbc-3.53.2.0.jar/META-INF/maven/org.xerial/sqlite-jdbc/LICENSE.zentus)
+> - **Embedded license files**: [sqlite-jdbc-3.54.1.0.jar/META-INF/maven/org.xerial/sqlite-jdbc/LICENSE](sqlite-jdbc-3.54.1.0.jar/META-INF/maven/org.xerial/sqlite-jdbc/LICENSE) 
+    - [sqlite-jdbc-3.54.1.0.jar/META-INF/maven/org.xerial/sqlite-jdbc/LICENSE.zentus](sqlite-jdbc-3.54.1.0.jar/META-INF/maven/org.xerial/sqlite-jdbc/LICENSE.zentus)
 
 ## Unknown
 

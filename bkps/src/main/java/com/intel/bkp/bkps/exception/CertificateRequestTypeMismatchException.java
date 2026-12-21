@@ -37,6 +37,6 @@ import com.intel.bkp.command.model.CertificateRequestType;
 public class CertificateRequestTypeMismatchException extends ProvisioningGenericException {
 
     public CertificateRequestTypeMismatchException(CertificateRequestType expected, CertificateRequestType actual) {
-        super(String.format("Certificate request type does not match. Expected: %s, Actual: %s", expected, actual));
+        super("Certificate request type does not match. Expected: %s, Actual: %s".formatted(expected, actual));
     }
 }

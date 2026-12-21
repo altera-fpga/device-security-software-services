@@ -71,7 +71,7 @@ public class MctpMessage implements BytesConvertible, ILogger {
 
     @Override
     public String toString() {
-        return String.format("%s(header = %s, sessionId = %s, secure = %s)",
+        return "%s(header = %s, sessionId = %s, secure = %s)".formatted(
             this.getClass().getSimpleName(),
             toHex(header),
             isSecureMctp() ? toHex(sessionId) : "None",

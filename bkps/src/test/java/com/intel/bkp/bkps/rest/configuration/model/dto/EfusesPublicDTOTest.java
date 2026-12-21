@@ -36,7 +36,6 @@ import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import jakarta.validation.ValidatorFactory;
-import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -49,10 +48,10 @@ public class EfusesPublicDTOTest {
     private static final int VALID_SIZE_1 = 256;
     private static final int VALID_SIZE_2 = 1024;
     private static final int INVALID_SIZE = VALID_SIZE_1 + 1;
-    private static final String VALID_STRING_1 = StringUtils.repeat("00", VALID_SIZE_1);
-    private static final String VALID_STRING_2 = StringUtils.repeat("00", VALID_SIZE_2);
-    private static final String INVALID_STRING = StringUtils.repeat("00", INVALID_SIZE);
-    private static final String NOT_HEX_STRING = StringUtils.repeat("*", VALID_SIZE_1);
+    private static final String VALID_STRING_1 = "00".repeat(VALID_SIZE_1);
+    private static final String VALID_STRING_2 = "00".repeat(VALID_SIZE_2);
+    private static final String INVALID_STRING = "00".repeat(INVALID_SIZE);
+    private static final String NOT_HEX_STRING = "*".repeat(VALID_SIZE_1);
 
     private Validator validator;
 

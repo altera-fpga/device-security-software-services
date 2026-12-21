@@ -48,6 +48,6 @@ public abstract class PufActivateHandler {
     }
 
     String prepareLogEntry(String data) {
-        return String.format("[PUF_ACTIVATE] %s", data);
+        return "[PUF_ACTIVATE] %s".formatted(data);
     }
 }

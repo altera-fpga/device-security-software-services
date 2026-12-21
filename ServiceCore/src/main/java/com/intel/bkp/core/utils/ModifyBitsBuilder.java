@@ -70,6 +70,6 @@ public class ModifyBitsBuilder {
     }
 
     public String toString() {
-        return String.format("%32s", Integer.toBinaryString(number)).replace(' ', '0');
+        return "%32s".formatted(Integer.toBinaryString(number)).replace(' ', '0');
     }
 }

@@ -87,6 +87,6 @@ public enum MessageType {
     }
 
     private static String getBinaryString(int supportedCommands) {
-        return String.format("%32s", Integer.toBinaryString(supportedCommands)).replace(' ', '0');
+        return "%32s".formatted(Integer.toBinaryString(supportedCommands)).replace(' ', '0');
     }
 }

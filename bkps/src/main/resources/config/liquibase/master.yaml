@@ -17,15 +17,15 @@ databaseChangeLog:
             dbms: "mysql, oracle, mssql, mariadb"
     -   property:
             name: clobType
-            lue=": ngvarchar
+            value: longvarchar
             dbms: "h2"
     -   property:
             name: clobType
-            lue=": ob
+            value: clob
             dbms: "mysql, oracle, mssql, mariadb, postgresql"
     -   property:
             name: uuidType
-            lue=": id
+            value: uuid
             dbms: "h2, postgresql"
 
     -   includeAll:

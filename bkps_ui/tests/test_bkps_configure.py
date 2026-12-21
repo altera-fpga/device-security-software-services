@@ -131,14 +131,14 @@ class HelpersTests(unittest.TestCase):
             self.assertEqual(c._generated_configuration_values(None), ("", "", ""))
             self.assertEqual(c._generated_configuration_values({"x": 1}), ("", "", ""))
 
-            Path(td, "libs-ext", "bcprov-jdk18on-1.78.1.jar").write_bytes(b"j")
+            Path(td, "libs-ext", "bcprov-jdk18on-1.86.jar").write_bytes(b"j")
             with mock.patch.object(c.subprocess, "run", return_value=RR(0)):
                 self.assertTrue(c._bc_keystore_has_alias(cfg, "qek_encryption_key"))
             with mock.patch.object(c.subprocess, "run", return_value=RR(1)):
                 self.assertFalse(c._bc_keystore_has_alias(cfg, "qek_encryption_key"))
             self.assertFalse(c._bc_keystore_has_alias(cfg, "nope"))  # jar may exist but keystore check
             # missing jar
-            Path(td, "libs-ext", "bcprov-jdk18on-1.78.1.jar").unlink()
+            Path(td, "libs-ext", "bcprov-jdk18on-1.86.jar").unlink()
             self.assertFalse(c._bc_keystore_has_alias(cfg, "alias"))
 
             with mock.patch.object(c, "_bc_keystore_has_alias", return_value=True):

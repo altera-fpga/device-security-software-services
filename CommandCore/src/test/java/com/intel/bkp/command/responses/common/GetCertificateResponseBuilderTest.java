@@ -75,7 +75,7 @@ class GetCertificateResponseBuilderTest {
     void parse_IncorrectCertificateType_Throws() {
         // given
         final byte[] response = fromHex(INCORRECT_CERT_TYPE + DATA);
-        final String expectedMessage = String.format("Unknown certificate type: %s", INCORRECT_CERT_TYPE);
+        final String expectedMessage = "Unknown certificate type: %s".formatted(INCORRECT_CERT_TYPE);
 
         // when-then
         final var ex = assertThrows(JtagResponseException.class, () -> sut.parse(response));

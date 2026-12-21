@@ -56,7 +56,7 @@ class ProviderSetupTests(unittest.TestCase):
     def test_setup_bouncycastle_skip_and_download(self):
         with tempfile.TemporaryDirectory() as td:
             cfg = _cfg(td)
-            jar = Path(td, "libs-ext", "bcprov-jdk18on-1.78.1.jar")
+            jar = Path(td, "libs-ext", "bcprov-jdk18on-1.86.jar")
             yml = Path(td, "config", "application-bouncycastle.yml")
             jar.parent.mkdir(parents=True)
             yml.parent.mkdir(parents=True)
@@ -89,7 +89,7 @@ class ProviderSetupTests(unittest.TestCase):
 
             def run_side(cmd, **kwargs):
                 # create jar when wget/curl "succeeds"
-                Path(td, "libs-ext", "bcprov-jdk18on-1.78.1.jar").write_bytes(b"d")
+                Path(td, "libs-ext", "bcprov-jdk18on-1.86.jar").write_bytes(b"d")
                 return _cp(0)
 
             with mock.patch.object(ss.shutil, "which", side_effect=which), \
@@ -97,7 +97,7 @@ class ProviderSetupTests(unittest.TestCase):
                  mock.patch.object(ss.os, "symlink", side_effect=OSError("no")):
                 # need jar missing and yml missing
                 Path(td, "config", "application-bouncycastle.yml").unlink(missing_ok=True)
-                Path(td, "libs-ext", "bcprov-jdk18on-1.78.1.jar").unlink(missing_ok=True)
+                Path(td, "libs-ext", "bcprov-jdk18on-1.86.jar").unlink(missing_ok=True)
                 ss.setup_bouncycastle(cfg)
 
             # jar exists, yml missing — skip download branch
@@ -121,7 +121,7 @@ class ProviderSetupTests(unittest.TestCase):
                 calls["n"] += 1
                 if calls["n"] == 1:
                     return _cp(1)
-                Path(td, "libs-ext", "bcprov-jdk18on-1.78.1.jar").write_bytes(b"d")
+                Path(td, "libs-ext", "bcprov-jdk18on-1.86.jar").write_bytes(b"d")
                 return _cp(0)
 
             with mock.patch.object(ss.shutil, "which", side_effect=which2), \
@@ -421,7 +421,7 @@ class KeystoreConfigImportTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 ss.import_aes_key_to_bc_keystore(cfg, "A" * 64)
 
-            jar = Path(td, "libs-ext", "bcprov-jdk18on-1.78.1.jar")
+            jar = Path(td, "libs-ext", "bcprov-jdk18on-1.86.jar")
             jar.parent.mkdir(parents=True)
             jar.write_bytes(b"j")
             keys = Path(td, "keys")

@@ -58,6 +58,12 @@ ext['commons-lang3.version'] = "${libs.versions.apache.commons.lang.get()}"
 // Override the httpcore5 version managed by the Spring Boot BOM so it matches the one required by
 // apache-httpclient5 (older httpcore5 is missing org.apache.hc.core5.io.IOFunction).
 ext['httpcore5.version'] = "${libs.versions.apache.httpcore5.get()}"
+// Override the Jackson BOM versions managed by Spring Boot so they match the declared jackson-tools / jackson
+// versions. Otherwise the BOM downgrades jackson-annotations to 2.21, which lacks
+// com.fasterxml.jackson.annotation.JsonApplyView required by jackson-databind 3.2+ (NoClassDefFoundError when
+// serializing beans such as ApplicationError).
+ext['jackson-2-bom.version'] = "${libs.versions.jackson.asProvider().get()}"
+ext['jackson-bom.version'] = "${libs.versions.jackson.tools.get()}"
 
 dependencyManagement {
     imports {
@@ -149,9 +155,6 @@ if (project.hasProperty('prod')) {
 
 configurations {
     providedRuntime
-    implementation.exclude module: "spring-boot-starter-tomcat"
-    // spring-jcl already provides the commons-logging API; drop the standalone jar to avoid the discovery conflict
-    all*.exclude group: "commons-logging", module: "commons-logging"
 }
 
 repositories {
@@ -177,16 +180,14 @@ dependencies {
     implementation libs.hibernate.core
     implementation libs.hibernate.validator
     implementation libs.hikari
-    implementation libs.spring.boot.loader.tools
     implementation libs.spring.boot.starter.logging
-    implementation libs.spring.boot.starter.json
-    implementation libs.spring.boot.starter.aop
+    implementation libs.spring.boot.starter.jackson
+    implementation libs.spring.boot.jackson2
+    implementation libs.spring.boot.starter.aspectj
     implementation libs.spring.boot.starter.data.jpa
+    implementation libs.spring.boot.starter.liquibase
     implementation libs.spring.boot.starter.security
-    implementation(libs.spring.boot.starter.web) {
-        exclude module: "spring-boot-starter-tomcat"
-    }
-    implementation libs.spring.boot.starter.undertow
+    implementation libs.spring.boot.starter.webmvc
     implementation libs.spring.retry
     implementation libs.spring.security.config
     implementation libs.spring.security.data
@@ -199,7 +200,7 @@ dependencies {
 
     annotationProcessor libs.mapstruct.processor
     annotationProcessor libs.lombok.mapstruct.binding
-    annotationProcessor libs.hibernate.jpamodelgen
+    annotationProcessor libs.hibernate.processor
     annotationProcessor(libs.spring.boot.configuration.processor) {
         exclude group: "com.vaadin.external.google", module: "android-json"
     }
@@ -210,6 +211,7 @@ dependencies {
         exclude group: "org.junit.vintage", module: "junit-vintage-engine"
         exclude group: "junit", module: "junit"
     }
+    testImplementation libs.spring.boot.starter.webmvc.test
     testImplementation project(":TestLibrary")
     testImplementation libs.spring.security.test
     testImplementation libs.spring.boot.test

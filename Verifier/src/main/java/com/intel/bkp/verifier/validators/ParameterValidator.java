@@ -33,8 +33,8 @@
 package com.intel.bkp.verifier.validators;
 
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.codec.DecoderException;
-import org.apache.commons.codec.binary.Hex;
+
+import java.util.HexFormat;
 
 @Slf4j
 public class ParameterValidator {
@@ -43,11 +43,11 @@ public class ParameterValidator {
 
     public boolean validateContext(String context) {
         try {
-            if (Hex.decodeHex(context).length > CONTEXT_MAX_SIZE) {
+            if (HexFormat.of().parseHex(context).length > CONTEXT_MAX_SIZE) {
                 log.error("Provided context parameter must be at most 28 bytes.");
                 return false;
             }
-        } catch (DecoderException e) {
+        } catch (IllegalArgumentException e) {
             log.error("Provided context parameter must be HEX: {}", e.getMessage());
             log.debug("Stacktrace: ", e);
             return false;

@@ -61,8 +61,8 @@ public class Asn1ParsingUtils {
         final ASN1Sequence sequence = parseSequence(asn1Encodable);
 
         if (sequence.size() != 1) {
-            throw new IllegalArgumentException(String.format(
-                "Extension has more than one field in sequence: %s", sequence));
+            throw new IllegalArgumentException(
+                "Extension has more than one field in sequence: %s".formatted(sequence));
         }
 
         return sequence.getObjectAt(0);

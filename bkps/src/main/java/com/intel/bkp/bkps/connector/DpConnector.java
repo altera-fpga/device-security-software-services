@@ -40,6 +40,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
 
 import java.util.Optional;
@@ -55,9 +57,9 @@ public class DpConnector implements IDistributionPointConnector {
     public Optional<byte[]> tryGetBytes(String url) {
         Optional<byte[]> responseBody = Optional.empty();
         try {
-            URL originalUrl = new URL(url);
+            URL originalUrl = new URI(url).toURL();
             String originalDomain = originalUrl.getProtocol() + "://" + originalUrl.getAuthority();
-            URL expectedUrl = new URL(applicationProperties.getDistributionPoint().getMainPath());
+            URL expectedUrl = new URI(applicationProperties.getDistributionPoint().getMainPath()).toURL();
             String expectedDomain = expectedUrl.getProtocol() + "://" + expectedUrl.getAuthority();
             String validUrl = url;
             // Replace only if the domains are different
@@ -73,7 +75,7 @@ public class DpConnector implements IDistributionPointConnector {
             } else {
                 log.error("Request status code: {}", response.getStatusCode());
             }
-        } catch (MalformedURLException urlException) {
+        } catch (MalformedURLException | URISyntaxException | IllegalArgumentException urlException) {
             log.error("URL path \"%s\" to be fetched is malformed.".formatted(url), urlException);
             return Optional.empty();
         } catch (Exception e) {

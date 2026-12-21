@@ -34,8 +34,6 @@ package com.intel.bkp.utils;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
-import org.apache.commons.codec.DecoderException;
-import org.apache.commons.codec.binary.Hex;
 import org.apache.commons.lang3.StringUtils;
 
 import java.nio.ByteBuffer;
@@ -48,8 +46,8 @@ public class HexConverter {
 
     public static byte[] fromHex(String data) {
         try {
-            return Hex.decodeHex(data);
-        } catch (DecoderException e) {
+            return HexFormat.of().parseHex(data);
+        } catch (IllegalArgumentException | NullPointerException e) {
             throw new IllegalArgumentException("Failed to decode HEX string", e);
         }
     }
@@ -67,11 +65,11 @@ public class HexConverter {
     }
 
     public static String toHex(int number) {
-        return String.format("%02X", number);
+        return "%02X".formatted(number);
     }
 
     public static String toHex(long number) {
-        return String.format("%02X", number);
+        return "%02X".formatted(number);
     }
 
     public static String toHex(byte[] data) {
@@ -83,15 +81,15 @@ public class HexConverter {
     }
 
     public static String toFormattedHex(byte singleByte) {
-        return String.format("0x%s", toHex(singleByte));
+        return "0x%s".formatted(toHex(singleByte));
     }
 
     public static String toFormattedHex(int number) {
-        return String.format("0x%s", toHex(number));
+        return "0x%s".formatted(toHex(number));
     }
 
     public static String toFormattedHex(long number) {
-        return String.format("0x%s", toHex(number));
+        return "0x%s".formatted(toHex(number));
     }
 
     // TODO ADD UT
@@ -100,11 +98,11 @@ public class HexConverter {
         ByteBuffer wrap = ByteBuffer.wrap(data);
         while (wrap.hasRemaining()) {
             if (wrap.remaining() >= Integer.BYTES) {
-                bytesList.add("0x" + String.format("%08x", wrap.getInt()));
+                bytesList.add("0x" + "%08x".formatted(wrap.getInt()));
             } else {
                 byte[] remainingData = new byte[wrap.remaining()];
                 wrap.get(remainingData);
-                bytesList.add("0x" + String.format("%08x", ByteConverter.toInt(remainingData)));
+                bytesList.add("0x" + "%08x".formatted(ByteConverter.toInt(remainingData)));
             }
         }
         return String.join(" ", bytesList);

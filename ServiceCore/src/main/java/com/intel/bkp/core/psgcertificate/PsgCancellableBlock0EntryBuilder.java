@@ -165,7 +165,7 @@ public class PsgCancellableBlock0EntryBuilder extends StructureBuilder<PsgCancel
         final int entryMagic = convertInt(buffer.getInt(), CANCELLABLE_BLOCK0_ENTRY_MAGIC);
         if (MAGIC != entryMagic) {
             throw new ParseStructureException(
-                String.format("Invalid magic number in CancellableBlock0 Entry. Expected: %s, Actual: %s.",
+                "Invalid magic number in CancellableBlock0 Entry. Expected: %s, Actual: %s.".formatted(
                     toFormattedHex(MAGIC), toFormattedHex(entryMagic)));
         }
     }
@@ -174,7 +174,7 @@ public class PsgCancellableBlock0EntryBuilder extends StructureBuilder<PsgCancel
         final int entryMetaDataMagic = convertInt(buffer.getInt(), CANCELLABLE_BLOCK0_META_MAGIC);
         if (METADATA_MAGIC != entryMetaDataMagic) {
             throw new ParseStructureException(
-                String.format("Invalid meta data magic number in CancellableBlock0 Entry. Expected: %s, Actual: %s.",
+                "Invalid meta data magic number in CancellableBlock0 Entry. Expected: %s, Actual: %s.".formatted(
                     toFormattedHex(METADATA_MAGIC), toFormattedHex(entryMetaDataMagic)));
         }
     }

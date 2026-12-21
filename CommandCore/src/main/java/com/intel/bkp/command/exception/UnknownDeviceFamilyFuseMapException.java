@@ -37,8 +37,6 @@ import static com.intel.bkp.utils.HexConverter.toFormattedHex;
 public class UnknownDeviceFamilyFuseMapException extends RuntimeException {
 
     public UnknownDeviceFamilyFuseMapException(byte invalidIdentifier) {
-        super(String.format(
-            "Invalid identifier: %s (%s).", invalidIdentifier, toFormattedHex(invalidIdentifier))
-        );
+        super("Invalid identifier: %s (%s).".formatted(invalidIdentifier, toFormattedHex(invalidIdentifier)));
     }
 }

@@ -179,7 +179,7 @@ public class ByteBufferSafe {
         }
 
         throw new ByteBufferSafeException(
-            String.format(BUFFER_REQUESTED_VALUE_NOT_FOUND, valueToFind));
+            BUFFER_REQUESTED_VALUE_NOT_FOUND.formatted(valueToFind));
     }
 
     public ByteBufferSafe position(int newPosition) {
@@ -246,7 +246,7 @@ public class ByteBufferSafe {
     private void verifyIfRemainingIsEqual(int value) {
         if (buffer.remaining() != value) {
             throw new ByteBufferSafeException(
-                String.format(BUFFER_REMAINING_LENGTH_NOT_EQUAL, buffer.remaining(), value)
+                BUFFER_REMAINING_LENGTH_NOT_EQUAL.formatted(buffer.remaining(), value)
             );
         }
     }
@@ -254,7 +254,7 @@ public class ByteBufferSafe {
     void verifyIfRemainingHasLen(int value) {
         if (value < 0 || buffer.remaining() < value) {
             throw new ByteBufferSafeException(
-                String.format(BUFFER_REMAINING_LENGTH_INVALID, buffer.remaining(), value)
+                BUFFER_REMAINING_LENGTH_INVALID.formatted(buffer.remaining(), value)
             );
         }
     }
@@ -262,7 +262,7 @@ public class ByteBufferSafe {
     void verifyIfRemainingHasLen(long value) {
         if (value >= Integer.MAX_VALUE || value < 0L || buffer.remaining() < value) {
             throw new ByteBufferSafeException(
-                String.format(BUFFER_REMAINING_LENGTH_INVALID, buffer.remaining(), value)
+                BUFFER_REMAINING_LENGTH_INVALID.formatted(buffer.remaining(), value)
             );
         }
     }
@@ -270,7 +270,7 @@ public class ByteBufferSafe {
     void verifyIfBufferHasPosition(int value) {
         if (value < 0 || buffer.limit() < value) {
             throw new ByteBufferSafeException(
-                String.format(BUFFER_NEW_POSITION_INVALID, buffer.limit(), value)
+                BUFFER_NEW_POSITION_INVALID.formatted(buffer.limit(), value)
             );
         }
     }

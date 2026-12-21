@@ -57,7 +57,7 @@ public class DiceParams {
 
     @Override
     public String toString() {
-        return String.format("DiceParams(SKI/PDI = %s, UID = %s (in Distribution Point format: %s))",
+        return "DiceParams(SKI/PDI = %s, UID = %s (in Distribution Point format: %s))".formatted(
                 getId(), getUidInLogsFormat(), getUid());
     }
 

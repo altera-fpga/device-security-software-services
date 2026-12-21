@@ -875,7 +875,7 @@ class ConfigTab(BaseTab):
         )
 
         self._le_local_override_bouncycastle_jar = _le(
-            "Optional: /path/to/bcprov-jdk18on-1.78.1.jar",
+            "Optional: /path/to/bcprov-jdk18on-1.86.jar",
             tip=(
                 "TEMP WORKAROUND\n\n"
                 "If set, this JAR is copied into <bkps_dir>/libs-ext/ in\n"

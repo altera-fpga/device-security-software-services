@@ -32,13 +32,11 @@
 
 package com.intel.bkp.core.psgcertificate.exceptions;
 
-import static java.lang.String.format;
-
 public class RomExtensionStrategyException extends RomExtensionSignatureException {
 
     private static final String EX_BASE_PARSE_MSG_FORMAT = "Failed to parse rom extension signature: %s";
 
     public RomExtensionStrategyException(String name, Exception ex) {
-        super(format(EX_BASE_PARSE_MSG_FORMAT, "Invalid structure of type: " + name), ex);
+        super(EX_BASE_PARSE_MSG_FORMAT.formatted("Invalid structure of type: " + name), ex);
     }
 }

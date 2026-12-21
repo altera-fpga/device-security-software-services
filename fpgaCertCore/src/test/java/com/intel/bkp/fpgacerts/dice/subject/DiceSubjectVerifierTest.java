@@ -166,8 +166,8 @@ class DiceSubjectVerifierTest {
         // given
         final String differentCompany = "some company";
         final String expectedError =
-            String.format("Inconsistent subject component - all certificates in chain should have the same value."
-                + "\nDistinct values in chain: %s, %s", VALID_COMPANY, differentCompany);
+            ("Inconsistent subject component - all certificates in chain should have the same value."
+                + "\nDistinct values in chain: %s, %s").formatted(VALID_COMPANY, differentCompany);
         final var chain = List.of(child, parent, root);
         mockUeidExtensionExists(child);
         mockUeidExtensionExists(parent);
@@ -188,8 +188,8 @@ class DiceSubjectVerifierTest {
     void verify_InconsistentFamily_ReturnsFalse() {
         // given
         final String expectedError =
-            String.format("Inconsistent subject component - all certificates in chain should have the same value."
-                + "\nDistinct values in chain: %s, %s", DIFFERENT_VALID_FAMILY, VALID_FAMILY);
+            ("Inconsistent subject component - all certificates in chain should have the same value."
+                + "\nDistinct values in chain: %s, %s").formatted(DIFFERENT_VALID_FAMILY, VALID_FAMILY);
         final var chain = List.of(child, parent, root);
         mockUeidExtensionExists(child);
         mockUeidExtensionExists(parent);
@@ -210,8 +210,8 @@ class DiceSubjectVerifierTest {
     void verify_InconsistentDeviceId_ReturnsFalse() {
         // given
         final String expectedError =
-            String.format("Inconsistent subject component - all certificates in chain should have the same value."
-                + "\nDistinct values in chain: %s, %s", DIFFERENT_DEVICE_ID, DEVICE_ID);
+            ("Inconsistent subject component - all certificates in chain should have the same value."
+                + "\nDistinct values in chain: %s, %s").formatted(DIFFERENT_DEVICE_ID, DEVICE_ID);
         final var chain = List.of(child, parent, root);
         mockUeidExtensionExists(child);
         mockUeidExtensionExists(parent);
@@ -233,7 +233,7 @@ class DiceSubjectVerifierTest {
         // given
         final String companyInUppercase = VALID_COMPANY.toUpperCase();
         final String expectedError =
-            String.format("Company name in certificate subject is incorrect.\nExpected: %s\nActual: %s",
+            "Company name in certificate subject is incorrect.\nExpected: %s\nActual: %s".formatted(
                 VALID_COMPANY, companyInUppercase);
         final var chain = List.of(child, parent, root);
         mockUeidExtensionExists(child);
@@ -276,7 +276,7 @@ class DiceSubjectVerifierTest {
     void verify_NotCapitalizedFamilyName_ReturnsFalse() {
         // given
         final String lowercaseFamilyName = VALID_FAMILY.toLowerCase(Locale.ROOT);
-        final String expectedError = String.format("Family name has incorrect letter size.\nExpected: %s\nActual: %s",
+        final String expectedError = "Family name has incorrect letter size.\nExpected: %s\nActual: %s".formatted(
             VALID_FAMILY, lowercaseFamilyName);
         final var chain = List.of(child, parent, root);
         mockUeidExtensionExists(child);
@@ -313,7 +313,7 @@ class DiceSubjectVerifierTest {
     private String generateSubject(String company, String familyName, String deviceId) {
         final String level = RandomStringUtils.secure().nextAlphanumeric(2);
         final String additionalData = RandomStringUtils.secure().nextAlphanumeric(16);
-        return String.format("CN=%s:%s:%s:%s:%s", company, familyName, level, additionalData, deviceId);
+        return "CN=%s:%s:%s:%s:%s".formatted(company, familyName, level, additionalData, deviceId);
     }
 
     private void mockSubject(String subject, X509Certificate certificate) {
