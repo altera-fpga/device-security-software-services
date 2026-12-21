@@ -30,33 +30,13 @@
  * **************************************************************************
  */
 
-package com.intel.bkp.bkps.config;
+package com.intel.bkp.bkps.exception;
 
-import io.undertow.UndertowOptions;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.boot.web.embedded.undertow.UndertowServletWebServerFactory;
-import org.springframework.boot.web.server.WebServerFactoryCustomizer;
-import org.springframework.context.annotation.Configuration;
+import com.intel.bkp.bkps.rest.errors.enums.ErrorCodeMap;
+import com.intel.bkp.core.exceptions.BKPNotFoundException;
 
-import static io.undertow.UndertowOptions.SSL_USER_CIPHER_SUITES_ORDER;
-
-/**
- * SSL configuration for Undertow.
- * SSL_USER_CIPHER_SUITES_ORDER : It will force the cipher suite defined by the user,
- * allowing to achieve perfect forward secrecy.
- * This can only be activated with HTTPS and a cipher suite defined by the user (server.ssl.ciphers).
- */
-@Configuration
-@ConditionalOnClass({UndertowServletWebServerFactory.class, UndertowOptions.class})
-@ConditionalOnProperty({"server.ssl.ciphers", "server.ssl.key-store"})
-@Slf4j
-public class UndertowSSLConfiguration implements WebServerFactoryCustomizer<UndertowServletWebServerFactory> {
-
-    @Override
-    public void customize(UndertowServletWebServerFactory factory) {
-        log.info("Configuring Undertow - setting user cipher suite order to true");
-        factory.addBuilderCustomizers(builder -> builder.setSocketOption(SSL_USER_CIPHER_SUITES_ORDER, true));
+public class AppraisalPolicyNotFound extends BKPNotFoundException {
+    public AppraisalPolicyNotFound() {
+        super(ErrorCodeMap.APPRAISAL_POLICY_NOT_FOUND);
     }
 }

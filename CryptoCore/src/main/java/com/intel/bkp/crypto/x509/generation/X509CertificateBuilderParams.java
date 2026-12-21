@@ -99,6 +99,6 @@ public class X509CertificateBuilderParams {
     }
 
     private X500Name getDefaultDummyX500Name() {
-        return new X500Name("CN=localhost, O=FOO, L=BAR, ST=BAZ, C=QUX");
+        return new X500Name("CN=localhost, O=FOO, L=BAR, ST=BAZ, C=QX");
     }
 }

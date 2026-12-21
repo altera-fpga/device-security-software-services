@@ -78,7 +78,7 @@ public class DecryptedPayload {
         int payloadMinimumLen = MAGIC_LEN + RESERVED_LEN + paddingLen;
         if (decryptedPayload.length < payloadMinimumLen) {
             throw new ProvisioningGenericException(
-                String.format("EncryptedPayload should be at least %d bytes len but is %d bytes len.",
+                "EncryptedPayload should be at least %d bytes len but is %d bytes len.".formatted(
                     payloadMinimumLen, decryptedPayload.length));
         }
     }
@@ -86,7 +86,7 @@ public class DecryptedPayload {
     private static void verifyMagicNumber(int magicToVerify) {
         if (PAYLOAD_MAGIC_NUMBER != magicToVerify) {
             throw new ProvisioningGenericException(
-                String.format("Invalid magic number in EncryptedPayload. Expected: %s, Actual: %s.",
+                "Invalid magic number in EncryptedPayload. Expected: %s, Actual: %s.".formatted(
                     toFormattedHex(PAYLOAD_MAGIC_NUMBER), toFormattedHex(magicToVerify)));
         }
     }

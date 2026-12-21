@@ -74,7 +74,7 @@ public enum SectionType {
             .filter(type -> type.getValue() == toInt(value))
             .findFirst()
             .orElseThrow(
-                () -> new SectionTypeException(String.format(UNSUPPORTED_SECTION_TYPE, value, toHex(value)))
+                () -> new SectionTypeException(UNSUPPORTED_SECTION_TYPE.formatted(value, toHex(value)))
             );
     }
 

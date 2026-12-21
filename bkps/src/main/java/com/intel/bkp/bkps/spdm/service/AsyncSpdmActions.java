@@ -370,7 +370,7 @@ public class AsyncSpdmActions {
             log.info("Certificate provisioning process completed.");
         } else {
             throw new ProvisioningGenericException(
-                String.format("Certificate provisioning process error: %s",
+                "Certificate provisioning process error: %s".formatted(
                     toHex(certificateResponse.getCertificateProcessStatus())));
         }
     }

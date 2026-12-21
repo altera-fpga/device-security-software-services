@@ -67,9 +67,9 @@ public class VerifierKeyManager {
 
         if (!securityService.existsSecurityObject(verifierKeyName)) {
             throw new IllegalArgumentException(
-                String.format("Provided key does not exist in security enclave: %s. "
-                        + "Please remove the key name from config and call the healthCheck API to create a new key.",
-                    verifierKeyName));
+                ("Provided key does not exist in security enclave: %s. "
+                    + "Please remove the key name from config and call the healthCheck API to create a new key.")
+                    .formatted(verifierKeyName));
         }
 
         final byte[] pubKey = securityService.getPubKeyFromSecurityObject(verifierKeyName);

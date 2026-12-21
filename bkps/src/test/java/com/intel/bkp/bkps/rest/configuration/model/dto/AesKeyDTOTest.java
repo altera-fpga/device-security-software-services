@@ -37,7 +37,6 @@ import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import jakarta.validation.ValidatorFactory;
-import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -50,7 +49,7 @@ public class AesKeyDTOTest {
 
     private static final String VALID_AES_KEY = "0102";
     private static final String INVALID_AES_KEY_NOT_HEX = "*";
-    private static final String INVALID_AES_KEY_TOO_LONG = StringUtils.repeat("0", REQUEST_BODY_STRING_MAX_SIZE + 2);
+    private static final String INVALID_AES_KEY_TOO_LONG = "0".repeat(REQUEST_BODY_STRING_MAX_SIZE + 2);
 
     private Validator validator;
 

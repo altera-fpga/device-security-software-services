@@ -62,7 +62,7 @@ public class MdcHelper {
     }
 
     public static void setFromHeaders(HttpHeaders headers) {
-        if (!headers.isEmpty() && headers.containsKey(ApplicationConstants.TX_ID_HEADER)) {
+        if (!headers.isEmpty() && headers.containsHeader(ApplicationConstants.TX_ID_HEADER)) {
             List<String> txList = headers.get(ApplicationConstants.TX_ID_HEADER);
             if (txList != null && !txList.isEmpty()) {
                 String transactionId = txList.get(txList.size() - 1);

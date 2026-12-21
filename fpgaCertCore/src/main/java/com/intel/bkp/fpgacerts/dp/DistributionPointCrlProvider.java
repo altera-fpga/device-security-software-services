@@ -54,7 +54,7 @@ public class DistributionPointCrlProvider implements ICrlProvider {
         try {
             return toX509Crl(crlBytes);
         } catch (X509CrlParsingException e) {
-            throw new X509Exception(String.format("Failed to parse CRL downloaded from %s", crlUrl), e);
+            throw new X509Exception("Failed to parse CRL downloaded from %s".formatted(crlUrl), e);
         }
     }
 }

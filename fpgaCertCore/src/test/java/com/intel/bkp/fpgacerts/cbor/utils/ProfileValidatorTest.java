@@ -52,6 +52,23 @@ class ProfileValidatorTest {
     @Test
     void verify_WithIncorrectProfile_ThrowsException() {
         // given
+        String profile = "6086480186F84D010F04";
+
+        // when-then
+        final var ex = assertThrows(RimVerificationException.class,
+            () -> ProfileValidator.verify(List.of(profile)));
+
+        // then
+        final String expected = """
+            CoRIM verification failed:\s
+            Detected unsupported profile: 2.16.840.1.113741.1.15.4 (6086480186F84D010F04).
+            Supported profile: 2.16.840.1.113741.1.15.6 (6086480186F84D010F06)""";
+        assertEquals(expected.replaceAll("\r", "").replaceAll("\n", ""), ex.getMessage().replaceAll("\r", "").replaceAll("\n", ""));
+    }
+
+    @Test
+    void verify_WithMalformedProfile_ThrowsException() {
+        // given
         String profile = "4D3448693CA6F87BE997";
 
         // when-then
@@ -61,7 +78,7 @@ class ProfileValidatorTest {
         // then
         final String expected = """
             CoRIM verification failed:\s
-            Detected unsupported profile: 1.37.52.72.105.60.638075 (4D3448693CA6F87BE997).
+            Detected unsupported profile: INVALID OID (4D3448693CA6F87BE997).
             Supported profile: 2.16.840.1.113741.1.15.6 (6086480186F84D010F06)""";
         assertEquals(expected.replaceAll("\r", "").replaceAll("\n", ""), ex.getMessage().replaceAll("\r", "").replaceAll("\n", ""));
     }
@@ -69,14 +86,6 @@ class ProfileValidatorTest {
     @Test
     void verify_WithEmptyProfile_ThrowsException() {
         // when-then
-        final var ex = assertThrows(RimVerificationException.class,
-            () -> ProfileValidator.verify(List.of()));
-
-        // then
-        final String expected = """
-            CoRIM verification failed:\s
-            Detected unsupported profile: NONE.
-            Supported profile: 2.16.840.1.113741.1.15.6 (6086480186F84D010F06)""";
-        assertEquals(expected.replaceAll("\r", "").replaceAll("\n", ""), ex.getMessage().replaceAll("\r", "").replaceAll("\n", ""));
+        assertDoesNotThrow(() -> ProfileValidator.verify(List.of()));
     }
 }

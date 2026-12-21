@@ -151,7 +151,7 @@ class PathUtilsTest {
     @Test
     void getFileNameWithoutExtension_WithLongPath_ResultOnlyBaseName() {
         // given
-        final String path = String.format("/long/path/to/file/%s.cer", EXPECTED_BASE_FILE_NAME);
+        final String path = "/long/path/to/file/%s.cer".formatted(EXPECTED_BASE_FILE_NAME);
 
         // when
         final String result = PathUtils.getFileNameWithoutExtension(path);
@@ -163,7 +163,7 @@ class PathUtilsTest {
     @Test
     void getFileNameWithoutExtension_WithLongPath_WithoutExtension_ResultOnlyBaseName() {
         // given
-        final String path = String.format("/long/path/to/file/%s", EXPECTED_BASE_FILE_NAME);
+        final String path = "/long/path/to/file/%s".formatted(EXPECTED_BASE_FILE_NAME);
 
         // when
         final String result = PathUtils.getFileNameWithoutExtension(path);
@@ -175,7 +175,7 @@ class PathUtilsTest {
     @Test
     void getFileNameWithoutExtension_WithOnlyFileName_WithExtension_ResultOnlyBaseName() {
         // given
-        final String path = String.format("%s.cer", EXPECTED_BASE_FILE_NAME);
+        final String path = "%s.cer".formatted(EXPECTED_BASE_FILE_NAME);
 
         // when
         final String result = PathUtils.getFileNameWithoutExtension(path);
@@ -187,7 +187,7 @@ class PathUtilsTest {
     @Test
     void getFileNameWithoutExtension_WithNotPrefixedPath_ResultOnlyBaseName() {
         // given
-        final String path = String.format("test/%s.cer", EXPECTED_BASE_FILE_NAME);
+        final String path = "test/%s.cer".formatted(EXPECTED_BASE_FILE_NAME);
 
         // when
         final String result = PathUtils.getFileNameWithoutExtension(path);

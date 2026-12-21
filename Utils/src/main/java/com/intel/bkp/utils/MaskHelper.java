@@ -35,7 +35,6 @@ package com.intel.bkp.utils;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import lombok.SneakyThrows;
-import org.apache.commons.lang3.StringUtils;
 
 import static com.intel.bkp.utils.BitUtils.and;
 import static com.intel.bkp.utils.HexConverter.fromHex;
@@ -57,7 +56,7 @@ public class MaskHelper {
      * MaskHelper.getMask(-2) = ""
      */
     public static String getMask(int length) {
-        return StringUtils.repeat("F", length);
+        return length > 0 ? "F".repeat(length) : "";
     }
 
     /**

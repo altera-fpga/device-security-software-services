@@ -32,14 +32,13 @@
 
 package com.intel.bkp.bkps.crypto.provider;
 
-import org.bouncycastle.util.encoders.Hex;
-
 import java.security.KeyPair;
 import java.security.KeyPairGeneratorSpi;
 import java.security.PrivateKey;
 import java.security.PublicKey;
 import java.security.SecureRandom;
 import java.security.spec.AlgorithmParameterSpec;
+import java.util.HexFormat;
 
 public class RSA extends KeyPairGeneratorSpi {
     public void initialize(AlgorithmParameterSpec params, SecureRandom random) {
@@ -76,7 +75,7 @@ public class RSA extends KeyPairGeneratorSpi {
                             + "b76d1000920ae742c37167741070b00feaf31ef938f81e4a50cb9850cc797b784ab3efadfa651a19e9beb20"
                             + "106e998adcaeb3758e17110d368d8920ffb47c7992bea2be370203010001";
 
-                    return Hex.decode(publicKeyEncodedHexString);
+                    return HexFormat.of().parseHex(publicKeyEncodedHexString);
                 }
             },
             new PrivateKey() {
@@ -122,7 +121,7 @@ public class RSA extends KeyPairGeneratorSpi {
                             + "e9dd3ff493ae2736ff3033c8ae6d7b82a2489c7f30c2419820ffb49156772433d7e122982927f34789e4f74"
                             + "ae69e2adb998c34f90cbd5f6b84e8e8cfa2630fe07fb4c8c402db9cbcf2e0e354ceb8be557366fa";
 
-                    return Hex.decode(publicKeyEncodedHexString);
+                    return HexFormat.of().parseHex(publicKeyEncodedHexString);
                 }
             }
         );

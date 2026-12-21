@@ -34,17 +34,17 @@ package com.intel.bkp.bkps.rest.validator;
 
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
-import org.apache.commons.codec.DecoderException;
-import org.apache.commons.codec.binary.Hex;
 import org.apache.commons.lang3.StringUtils;
+
+import java.util.HexFormat;
 
 public class HexStringRequiredValidator implements ConstraintValidator<HexStringRequired, String> {
 
     @Override
     public boolean isValid(String value, ConstraintValidatorContext context) {
         try {
-            return StringUtils.isEmpty(value) || Hex.decodeHex(value).length > 0;
-        } catch (DecoderException e) {
+            return StringUtils.isEmpty(value) || HexFormat.of().parseHex(value).length > 0;
+        } catch (IllegalArgumentException e) {
             return false;
         }
     }

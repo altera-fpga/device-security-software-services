@@ -207,7 +207,7 @@ if exist "%REQ_FILE%" (
     )
 ) else (
     echo [WARN] requirements.txt not found - installing fallback packages
-    python -m pip install PySide6 docopt ecdsa cryptography pyOpenSSL pycryptodome psycopg2-binary requests packaging "setuptools>=65.0,<72"
+    python -m pip install PySide6 docopt cryptography pyOpenSSL pycryptodome psycopg2-binary requests packaging "setuptools>=65.0,<72"
     if errorlevel 1 (
         echo [WARN] Fallback package installation had failures.
         set /a WARNINGS+=1
@@ -227,7 +227,7 @@ if errorlevel 1 (
 
 echo.
 echo [5/6] Verifying imports...
-for %%p in (PySide6 docopt ecdsa cryptography pkg_resources requests packaging psycopg2 OpenSSL Crypto) do (
+for %%p in (PySide6 docopt cryptography pkg_resources requests packaging psycopg2 OpenSSL Crypto) do (
     python -c "import %%p" >nul 2>&1
     if !errorlevel! equ 0 (
         echo   OK: %%p

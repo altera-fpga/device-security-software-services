@@ -43,6 +43,6 @@ public record RimSignedDataParams(String familyName, String layer, String fwId) 
 
     @Override
     public String toString() {
-        return String.format("RimParams(LAYER = %s, FWID = %s, FAMILY_NAME = %s)", layer(), fwId(), familyName());
+        return "RimParams(LAYER = %s, FWID = %s, FAMILY_NAME = %s)".formatted(layer(), fwId(), familyName());
     }
 }

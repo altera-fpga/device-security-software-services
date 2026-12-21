@@ -102,7 +102,7 @@ public class SQLiteHelper implements AutoCloseable {
 
     private void setDatabaseVersion() {
         try {
-            runner.update(connection, String.format("%s = %d", SQL_SCHEMA_VERSION, CURRENT_SCHEMA_VERSION));
+            runner.update(connection, "%s = %d".formatted(SQL_SCHEMA_VERSION, CURRENT_SCHEMA_VERSION));
         } catch (SQLException e) {
             log.error("Database error: {}", e.getMessage());
             log.debug("Stacktrace: ", e);

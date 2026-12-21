@@ -114,7 +114,7 @@ public class PsgBlock0EntryBuilder extends StructureBuilder<PsgBlock0EntryBuilde
             int entryMagic = convertInt(buffer.getInt(), BLOCK0_ENTRY_MAGIC);
             if (MAGIC != entryMagic) {
                 throw new ParseStructureException(
-                    String.format("Invalid magic number in Block0 Entry. Expected: %s, Actual: %s.",
+                    "Invalid magic number in Block0 Entry. Expected: %s, Actual: %s.".formatted(
                         toFormattedHex(MAGIC), toFormattedHex(entryMagic)));
             }
 

@@ -54,7 +54,7 @@ public class VerifierRootChainManager {
         final File chainFile = chainFileProvider.getChainFile(chainPath);
         if (!isValidFile(chainFile) || !chainFile.canRead()) {
             throw new IllegalArgumentException(
-                String.format("Provided chain file does not exist or has insufficient permissions: %s", chainFile));
+                "Provided chain file does not exist or has insufficient permissions: %s".formatted(chainFile));
         }
     }
 

@@ -451,7 +451,7 @@ pip install -r requirements-cli.txt
 | ---------------------------------------------- | ----------------------------------------------- |
 | PySide6                                        | GUI. Present only in `requirements.txt`.        |
 | cryptography, pyOpenSSL, pycryptodome          | Cryptographic operations.                       |
-| ecdsa, docopt, requests, packaging, setuptools | The BKPS admin `runner.py`.                     |
+| docopt, requests, packaging, setuptools        | The BKPS admin `runner.py`.                     |
 | psycopg2-binary                                | PostgreSQL. Included in both requirement files. |
 
 

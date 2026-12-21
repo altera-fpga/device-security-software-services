@@ -43,6 +43,6 @@ import static com.intel.bkp.bkps.rest.errors.enums.ErrorCodeMap.USER_ROLE_NOT_EM
 public class AppUserHasRoleAlreadyAssigned extends BKPBadRequestException {
 
     public AppUserHasRoleAlreadyAssigned(Set<Authority> roles) {
-        super(new CustomErrorCode(USER_ROLE_NOT_EMPTY, String.format(USER_ROLE_NOT_EMPTY.getExternalMessage(), roles)));
+        super(new CustomErrorCode(USER_ROLE_NOT_EMPTY, USER_ROLE_NOT_EMPTY.getExternalMessage().formatted(roles)));
     }
 }

@@ -52,8 +52,7 @@ public class DiceEnrollmentParams extends DiceParams {
 
     @Override
     public String toString() {
-        return String.format(
-            "DiceEnrollmentParams(SKI/PDI = %s, SVN = %s, UID = %s (in Distribution Point format: %s))",
+        return "DiceEnrollmentParams(SKI/PDI = %s, SVN = %s, UID = %s (in Distribution Point format: %s))".formatted(
             getId(), getSvn(), getUidInLogsFormat(), getUid());
     }
 }

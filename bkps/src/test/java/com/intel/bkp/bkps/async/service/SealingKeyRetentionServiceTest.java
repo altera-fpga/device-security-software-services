@@ -91,6 +91,7 @@ public class SealingKeyRetentionServiceTest {
 
         when(sealingKeyRepository.findAllNotEnabled()).thenReturn(specSealingKey);
         when(sealingKeyRepository.getOlderOrEqualToTime(any())).thenReturn(specSealingKey);
+        when(sealingKeyRepository.notIn(any())).thenReturn(specSealingKey);
 
         // when
         sut.clean();
@@ -113,6 +114,7 @@ public class SealingKeyRetentionServiceTest {
 
         when(sealingKeyRepository.findAllNotEnabled()).thenReturn(specSealingKey);
         when(sealingKeyRepository.getOlderOrEqualToTime(any())).thenReturn(specSealingKey);
+        when(sealingKeyRepository.notIn(any())).thenReturn(specSealingKey);
 
         when(securityProvider.existsSecurityObject(anyString())).thenReturn(true);
 

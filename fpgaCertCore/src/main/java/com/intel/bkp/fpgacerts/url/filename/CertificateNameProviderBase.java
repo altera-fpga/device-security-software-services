@@ -43,6 +43,6 @@ abstract class CertificateNameProviderBase implements ICertificateFileNameProvid
     protected abstract Object[] getFileNameParameters();
 
     public String getFileName() {
-        return String.format(fileNameTemplate, getFileNameParameters());
+        return fileNameTemplate.formatted(getFileNameParameters());
     }
 }

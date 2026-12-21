@@ -71,8 +71,8 @@ public class EnrollmentFlowDetector implements IEnrollmentFlowDetector {
 
         final byte[] firmwareAki = getAuthorityKeyIdentifier(firmwareCert);
 
-        log.debug(String.format("Comparing firmware certificate AKI with SKI of first certificate downloaded from "
-                + "distribution point (%s), if they match, it's not enrollment flow. %nAKI: %s%nSKI:%s",
+        log.debug(("Comparing firmware certificate AKI with SKI of first certificate downloaded from "
+                + "distribution point (%s), if they match, it's not enrollment flow. %nAKI: %s%nSKI:%s").formatted(
             firstCertFromDp.getSubjectX500Principal(), toHex(firmwareAki), toHex(firstCertFromDpSki)));
 
         return !Arrays.equals(firmwareAki, firstCertFromDpSki);

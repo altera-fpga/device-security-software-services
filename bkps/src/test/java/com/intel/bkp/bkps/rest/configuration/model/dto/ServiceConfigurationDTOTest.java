@@ -40,13 +40,13 @@ import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import jakarta.validation.ValidatorFactory;
-import org.bouncycastle.util.encoders.Hex;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.nio.ByteBuffer;
+import java.util.HexFormat;
 import java.util.Set;
 
 import static com.intel.bkp.test.RandomUtils.generateRandomString;
@@ -115,7 +115,7 @@ class ServiceConfigurationDTOTest {
         AttestationConfigurationDTO attestationConfig = new AttestationConfigurationDTO();
         byte[] mask = ByteBuffer.allocate(256).putLong(151).putInt(8).array();
         byte[] actual = ByteBuffer.allocate(256).putLong(172).putInt(15).array();
-        attestationConfig.setEfusesPublic(new EfusesPublicDTO(Hex.toHexString(mask), Hex.toHexString(actual)));
+        attestationConfig.setEfusesPublic(new EfusesPublicDTO(HexFormat.of().formatHex(mask), HexFormat.of().formatHex(actual)));
         return attestationConfig;
     }
 

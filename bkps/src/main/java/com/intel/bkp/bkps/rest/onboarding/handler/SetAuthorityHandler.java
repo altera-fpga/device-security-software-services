@@ -58,6 +58,6 @@ public abstract class SetAuthorityHandler {
     }
 
     String prepareLogEntry(String data) {
-        return String.format("[SET_AUTHORITY] %s", data);
+        return "[SET_AUTHORITY] %s".formatted(data);
     }
 }

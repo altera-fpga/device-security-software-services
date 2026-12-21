@@ -53,6 +53,8 @@ import org.apache.hc.core5.util.Timeout;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.TrustManager;
 import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.security.KeyManagementException;
 import java.security.KeyStoreException;
@@ -97,9 +99,9 @@ public class DistributionPointConnector implements IDistributionPointConnector, 
 
     public Optional<byte[]> tryGetBytes(String url) {
         try {
-            URL originalUrl = new URL(url);
+            URL originalUrl = new URI(url).toURL();
             String originalDomain = originalUrl.getProtocol() + "://" + originalUrl.getAuthority();
-            URL expectedUrl = new URL(mainPath);
+            URL expectedUrl = new URI(mainPath).toURL();
             String expectedDomain = expectedUrl.getProtocol() + "://" + expectedUrl.getAuthority();
             String validUrl = url;
             // Replace only if the domains are different
@@ -125,7 +127,7 @@ public class DistributionPointConnector implements IDistributionPointConnector, 
                 }
             };
             return client.execute(httpGet, handler);
-        } catch (MalformedURLException urlException) {
+        } catch (MalformedURLException | URISyntaxException | IllegalArgumentException urlException) {
             log.error("URL path \"%s\" to be fetched is malformed.".formatted(url), urlException);
             return Optional.empty();
         } catch (Exception e) {

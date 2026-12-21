@@ -91,6 +91,7 @@ public class SigningKeyRetentionServiceTest {
 
         when(signingKeyRepository.findAllNotEnabled()).thenReturn(spec);
         when(signingKeyRepository.getOlderOrEqualToTime(any())).thenReturn(spec);
+        when(signingKeyRepository.notIn(any())).thenReturn(spec);
 
         // when
         sut.clean();
@@ -113,6 +114,7 @@ public class SigningKeyRetentionServiceTest {
 
         when(signingKeyRepository.findAllNotEnabled()).thenReturn(spec);
         when(signingKeyRepository.getOlderOrEqualToTime(any())).thenReturn(spec);
+        when(signingKeyRepository.notIn(any())).thenReturn(spec);
 
         when(securityService.existsSecurityObject(anyString())).thenReturn(true);
 

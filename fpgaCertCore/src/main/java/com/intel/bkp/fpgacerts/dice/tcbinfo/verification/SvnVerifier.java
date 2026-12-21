@@ -51,6 +51,6 @@ public class SvnVerifier extends TcbInfoFieldVerifierBase<Integer> {
 
     @Override
     protected String getExpected() {
-        return String.format("Value in range <%s, %s>", MIN, MAX);
+        return "Value in range <%s, %s>".formatted(MIN, MAX);
     }
 }

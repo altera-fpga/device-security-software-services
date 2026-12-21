@@ -40,13 +40,13 @@ public class InvalidConfigurationException extends BKPInternalServerException {
 
     public InvalidConfigurationException(Long cfgId) {
         super(new CustomErrorCode(ErrorCodeMap.CONFIGURATION_IS_INVALID,
-            String.format(ErrorCodeMap.CONFIGURATION_IS_INVALID.getExternalMessage(), cfgId))
+            ErrorCodeMap.CONFIGURATION_IS_INVALID.getExternalMessage().formatted(cfgId))
         );
     }
 
     public InvalidConfigurationException(Long cfgId, String internalMessage) {
         super(new CustomErrorCode(ErrorCodeMap.CONFIGURATION_IS_INVALID,
-            String.format(ErrorCodeMap.CONFIGURATION_IS_INVALID.getExternalMessage() + " " + internalMessage, cfgId))
+            (ErrorCodeMap.CONFIGURATION_IS_INVALID.getExternalMessage() + " " + internalMessage).formatted(cfgId))
         );
     }
 }

@@ -82,7 +82,7 @@ class KeyIdentifierUtilsTest {
 
         // then
         assertNotNull(aki);
-        assertArrayEquals(ski, aki.getKeyIdentifier());
+        assertArrayEquals(ski, aki.getKeyIdentifierOctets());
     }
 
     @Test

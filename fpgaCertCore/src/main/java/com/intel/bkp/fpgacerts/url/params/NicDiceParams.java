@@ -53,7 +53,7 @@ public class NicDiceParams extends DiceParams {
 
     @Override
     public String toString() {
-        return String.format("NicDiceParams(SKI = %s, UID = %s (in Distribution Point format: %s), FAMILY = %s)",
+        return "NicDiceParams(SKI = %s, UID = %s (in Distribution Point format: %s), FAMILY = %s)".formatted(
             getId(), getUidInLogsFormat(), getUid(), getFamilyId());
     }
 }

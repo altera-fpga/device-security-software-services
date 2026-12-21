@@ -73,7 +73,6 @@ import java.security.cert.X509Certificate;
 import java.text.SimpleDateFormat;
 import java.time.Instant;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -256,7 +255,7 @@ public class ServiceRootCertificateServiceTest {
         );
 
         // then
-        final String exceptionMessage = String.format(ErrorCodeMap.CERTIFICATE_FAILED_TO_REMOVE.getExternalMessage(), TEST_ALIAS);
+        final String exceptionMessage = ErrorCodeMap.CERTIFICATE_FAILED_TO_REMOVE.getExternalMessage().formatted(TEST_ALIAS);
         assertEquals(exceptionMessage, exception.getMessage());
         verify(dynamicCertificateRepository).findByAlias(TEST_ALIAS);
     }
@@ -407,7 +406,7 @@ public class ServiceRootCertificateServiceTest {
         when(dateMapper.asStringFormat(anyString(), any()))
             .thenReturn(new SimpleDateFormat(ApplicationConstants.DATE_FORMAT).format(Instant.now().toEpochMilli()));
         when(dynamicCertificateRepository.findAll())
-            .thenReturn(Collections.singletonList(dynamicCertificate));
+            .thenReturn(List.of(dynamicCertificate));
         when(dynamicCertificateMapper.toDto(dynamicCertificate)).thenReturn(dto);
 
         mockCertificateInfoList(sameFingerprint ? fingerprint : "otherFingerprint");
@@ -416,7 +415,7 @@ public class ServiceRootCertificateServiceTest {
     private void mockCertificateInfoList(String fingerprint) throws Exception {
         TruststoreCertificateEntryData dto = new TruststoreCertificateEntryData("testAlias", fingerprint);
         when(x509TrustManagerFactory.getCertificateInfoList())
-            .thenReturn(Collections.singletonList(dto));
+            .thenReturn(List.of(dto));
 
         mockUserRepository();
     }

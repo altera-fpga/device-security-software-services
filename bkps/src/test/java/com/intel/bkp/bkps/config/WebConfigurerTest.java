@@ -33,9 +33,6 @@
 package com.intel.bkp.bkps.config;
 
 import com.intel.bkp.core.utils.ProfileConstants;
-import io.undertow.Undertow;
-import io.undertow.Undertow.Builder;
-import io.undertow.UndertowOptions;
 import jakarta.servlet.Filter;
 import jakarta.servlet.FilterRegistration;
 import jakarta.servlet.Servlet;
@@ -43,11 +40,9 @@ import jakarta.servlet.ServletRegistration;
 import org.h2.server.web.JakartaWebServlet;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.web.embedded.undertow.UndertowServletWebServerFactory;
+import org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory;
 import org.springframework.mock.env.MockEnvironment;
 import org.springframework.mock.web.MockServletContext;
-import org.springframework.test.util.ReflectionTestUtils;
-import org.xnio.OptionMap;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -102,12 +97,9 @@ public class WebConfigurerTest {
     }
 
     @Test
-    void testUndertowHttp2Enabled() {
-        UndertowServletWebServerFactory container = new UndertowServletWebServerFactory();
+    void testHttp2Enabled() {
+        TomcatServletWebServerFactory container = new TomcatServletWebServerFactory();
         webConfigurer.customize(container);
-        Builder builder = Undertow.builder();
-        container.getBuilderCustomizers().forEach(c -> c.customize(builder));
-        OptionMap.Builder serverOptions = (OptionMap.Builder) ReflectionTestUtils.getField(builder, "serverOptions");
-        assertTrue(serverOptions.getMap().get(UndertowOptions.ENABLE_HTTP2));
+        assertTrue(container.getHttp2().isEnabled());
     }
 }

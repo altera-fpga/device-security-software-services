@@ -217,7 +217,7 @@ class DiceCertificateSubjectTest {
         final var levelCode = "L0";
         final var ski = "DW43eBZHek7h0vG3";
         final var deviceId = "0123456789abcdef";
-        final var expectedSubject = String.format("CN=Intel:%s:%s:%s:%s", familyName, levelCode, ski, deviceId);
+        final var expectedSubject = "CN=Intel:%s:%s:%s:%s".formatted(familyName, levelCode, ski, deviceId);
 
         // when
         final String actualSubject = DiceCertificateSubject.build(familyName, levelCode, ski, deviceId);

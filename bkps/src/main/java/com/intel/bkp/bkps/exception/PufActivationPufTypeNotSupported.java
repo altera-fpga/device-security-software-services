@@ -44,7 +44,7 @@ public class PufActivationPufTypeNotSupported extends BKPBadRequestException {
 
     public PufActivationPufTypeNotSupported(List<PufType> supported, PufType providedPufType) {
         super(new CustomErrorCode(PUF_TYPE_NOT_SUPPORTED_FOR_PUF_ACTIVATION,
-                String.format(PUF_TYPE_NOT_SUPPORTED_FOR_PUF_ACTIVATION.getExternalMessage(),
+                PUF_TYPE_NOT_SUPPORTED_FOR_PUF_ACTIVATION.getExternalMessage().formatted(
                     supported.stream().map(PufType::getAlternativeName).toList())),
             "Provided PUF Type: " + providedPufType.getAlternativeName());
     }

@@ -40,7 +40,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.validation.ValidationAutoConfiguration;
+import org.springframework.boot.validation.autoconfigure.ValidationAutoConfiguration;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
@@ -48,7 +48,7 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.test.web.servlet.request.MockMultipartHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
@@ -92,7 +92,7 @@ public class InitializationControllerTestIT {
         MockMultipartFile file = new MockMultipartFile("file", "file", MediaType.TEXT_PLAIN_VALUE, result);
 
         // when
-        final MockHttpServletRequestBuilder requestBuilder = MockMvcRequestBuilders
+        final MockMultipartHttpServletRequestBuilder requestBuilder = MockMvcRequestBuilders
             .multipart(endpoint)
             .file(file)
             .contentType(MediaType.MULTIPART_FORM_DATA);
@@ -113,7 +113,7 @@ public class InitializationControllerTestIT {
         MockMultipartFile multiChainFile = mockSingleChain(result, MULTI_ROOT_CHAIN);
 
         // when
-        final MockHttpServletRequestBuilder requestBuilder = MockMvcRequestBuilders
+        final MockMultipartHttpServletRequestBuilder requestBuilder = MockMvcRequestBuilders
             .multipart(endpoint, SIGNING_KEY_ID)
             .file(singleChainFile)
             .file(multiChainFile)

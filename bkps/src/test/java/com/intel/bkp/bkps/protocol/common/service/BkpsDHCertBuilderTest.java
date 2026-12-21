@@ -52,7 +52,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.security.PublicKey;
-import java.util.Collections;
+import java.util.List;
 
 import static com.intel.bkp.test.AssertionUtils.assertThatArrayIsSubarrayOfAnotherArray;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -81,7 +81,7 @@ public class BkpsDHCertBuilderTest {
         byte[] certificateInBkpsFormat = prepareCertificate();
         byte[] expectedCertInFwFormat = prepareCertificateInFwFormat();
 
-        when(signingKeyRepositoryService.getActiveSigningKeyChain()).thenReturn(Collections.singletonList(
+        when(signingKeyRepositoryService.getActiveSigningKeyChain()).thenReturn(List.of(
             new CertificateEntryWrapper(PsgCertificateType.LEAF, certificateInBkpsFormat)));
 
         // when
@@ -97,7 +97,7 @@ public class BkpsDHCertBuilderTest {
         // given
         byte[] certificateInBkpsFormat = prepareMultiRootCertificate();
 
-        when(signingKeyRepositoryService.getActiveSigningKeyChain()).thenReturn(Collections.singletonList(
+        when(signingKeyRepositoryService.getActiveSigningKeyChain()).thenReturn(List.of(
             new CertificateEntryWrapper(PsgCertificateType.LEAF, certificateInBkpsFormat)));
 
         // when-then
@@ -110,7 +110,7 @@ public class BkpsDHCertBuilderTest {
         byte[] certificateInBkpsFormat = prepareMultiRootCertificate();
         byte[] expectedCertInFwFormat = prepareMultiRootCertificateInFwFormat();
 
-        when(signingKeyRepositoryService.getActiveSigningKeyMultiChain()).thenReturn(Collections.singletonList(
+        when(signingKeyRepositoryService.getActiveSigningKeyMultiChain()).thenReturn(List.of(
             new CertificateEntryWrapper(PsgCertificateType.ROOT, certificateInBkpsFormat)));
 
         // when
@@ -126,7 +126,7 @@ public class BkpsDHCertBuilderTest {
         // given
         byte[] certificateInBkpsFormat = prepareCertificate();
 
-        when(signingKeyRepositoryService.getActiveSigningKeyMultiChain()).thenReturn(Collections.singletonList(
+        when(signingKeyRepositoryService.getActiveSigningKeyMultiChain()).thenReturn(List.of(
             new CertificateEntryWrapper(PsgCertificateType.ROOT, certificateInBkpsFormat)));
 
         // when-then

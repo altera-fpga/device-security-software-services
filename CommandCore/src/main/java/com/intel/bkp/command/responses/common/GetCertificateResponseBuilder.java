@@ -71,7 +71,7 @@ public class GetCertificateResponseBuilder {
         }
 
         if (buffer.remaining() > BOUNDARY) {
-            throw new JtagResponseException(String.format("Response data contains more information %d than limit %d",
+            throw new JtagResponseException("Response data contains more information %d than limit %d".formatted(
                 buffer.remaining(), BOUNDARY));
         }
 
@@ -83,7 +83,7 @@ public class GetCertificateResponseBuilder {
         try {
             return CertificateRequestType.findByType(certificateType);
         } catch (IllegalArgumentException e) {
-            throw new JtagResponseException(String.format("Unknown certificate type: %s", toHex(certificateType)));
+            throw new JtagResponseException("Unknown certificate type: %s".formatted(toHex(certificateType)));
         }
     }
 }

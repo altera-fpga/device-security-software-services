@@ -74,8 +74,8 @@ public class FwidFieldParser implements ITcbInfoFieldParser<FwIdField> {
         fwIdSequence.forEach(obj -> mapToField(field, obj));
 
         if (!field.isSet()) {
-            throw new IllegalArgumentException(String.format(
-                "FwIds field does not contain hashAlg or digest: %s", fwIdSequence));
+            throw new IllegalArgumentException(
+                "FwIds field does not contain hashAlg or digest: %s".formatted(fwIdSequence));
         }
 
         return field;

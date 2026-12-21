@@ -41,7 +41,6 @@ import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -70,6 +69,6 @@ public class RimToTcbInfoMeasurementsMapper {
 
     private List<TcbInfoMeasurement> getEmptyList() {
         log.warn("List of expected measurements in RIM is empty or they cannot be mapped to TcbInfo structures.");
-        return Collections.emptyList();
+        return List.of();
     }
 }

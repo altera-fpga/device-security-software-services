@@ -36,8 +36,8 @@ import com.intel.bkp.bkps.rest.onboarding.model.DeviceId;
 import com.intel.bkp.bkps.rest.onboarding.service.ZipDataProvider;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.jspecify.annotations.NonNull;
 import org.springframework.context.event.EventListener;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 
 import static com.intel.bkp.bkps.domain.enumeration.FamilyExtended.FAMILIES_WITH_PREFETCH_SUPPORTED;

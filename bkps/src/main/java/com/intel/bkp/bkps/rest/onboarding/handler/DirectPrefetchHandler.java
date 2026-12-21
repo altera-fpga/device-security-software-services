@@ -48,6 +48,6 @@ public abstract class DirectPrefetchHandler {
     }
 
     String prepareLogEntry(String data) {
-        return String.format("[PREFETCHING] %s", data);
+        return "[PREFETCHING] %s".formatted(data);
     }
 }

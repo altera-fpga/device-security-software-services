@@ -44,7 +44,6 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -79,12 +78,10 @@ class X509CertificateParserTest {
     }
 
     @Test
-    void pemToX509Certificate_EmptyString_ReturnsNull() throws X509CertificateParsingException {
-        // when
-        final X509Certificate result = X509CertificateParser.pemToX509Certificate("");
-
-        // then
-        assertNull(result);
+    void pemToX509Certificate_EmptyString_Throws() {
+        // when-then
+        assertThrows(X509CertificateParsingException.class,
+            () -> X509CertificateParser.pemToX509Certificate(""));
     }
 
     @Test

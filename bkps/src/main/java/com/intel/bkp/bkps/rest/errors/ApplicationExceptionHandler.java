@@ -61,6 +61,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
@@ -104,7 +105,7 @@ public class ApplicationExceptionHandler extends ResponseEntityExceptionHandler 
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
     public ApplicationError handleUnauthorizedExceptions(AuthenticationException e, HttpServletRequest request) {
         MdcHelper.addSecurityTag(SecurityLogType.SECURITY_AUTH);
-        log.error(String.format("Unauthorized access to resource [%s] '%s': %s",
+        log.error("Unauthorized access to resource [%s] '%s': %s".formatted(
             request.getMethod(), request.getRequestURI(), e.getMessage()));
         return new ApplicationError(ErrorCodeMap.AUTHORIZATION_REQUIRED, getTransactionId());
     }
@@ -113,7 +114,7 @@ public class ApplicationExceptionHandler extends ResponseEntityExceptionHandler 
     @ResponseStatus(HttpStatus.FORBIDDEN)
     public ApplicationError handleForbiddenExceptions(AccessDeniedException e, HttpServletRequest request) {
         MdcHelper.addSecurityTag(SecurityLogType.SECURITY_AUTH);
-        log.error(String.format("Forbidden access to resource [%s] '%s': %s",
+        log.error("Forbidden access to resource [%s] '%s': %s".formatted(
             request.getMethod(), request.getRequestURI(), e.getMessage()));
         return new ApplicationError(ErrorCodeMap.ACCESS_DENIED, getTransactionId());
     }
@@ -144,6 +145,13 @@ public class ApplicationExceptionHandler extends ResponseEntityExceptionHandler 
     public ApplicationError handleNotFoundExceptions(BKPNotFoundException exception) {
         IErrorCode errorCode = exception.getErrorCode();
         return new ApplicationError(errorCode, getTransactionId());
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleHandlerMethodValidationException(
+            @NonNull HandlerMethodValidationException ex, @NonNull HttpHeaders headers,
+            @NonNull HttpStatusCode status, @NonNull WebRequest request) {
+        return ResponseEntity.badRequest().body(handleInvalidPayload(ex));
     }
 
     @Override

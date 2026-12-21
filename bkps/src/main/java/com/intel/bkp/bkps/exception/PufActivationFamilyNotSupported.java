@@ -44,7 +44,7 @@ public class PufActivationFamilyNotSupported extends BKPBadRequestException {
 
     public PufActivationFamilyNotSupported(List<Family> supported, Family providedFamily) {
         super(new CustomErrorCode(FAMILY_NOT_SUPPORTED_FOR_PUF_ACTIVATION,
-                String.format(FAMILY_NOT_SUPPORTED_FOR_PUF_ACTIVATION.getExternalMessage(),
+                FAMILY_NOT_SUPPORTED_FOR_PUF_ACTIVATION.getExternalMessage().formatted(
                     supported.stream().map(Family::getFamilyName).toList())),
             "Provided Family: " + providedFamily.getFamilyName());
     }

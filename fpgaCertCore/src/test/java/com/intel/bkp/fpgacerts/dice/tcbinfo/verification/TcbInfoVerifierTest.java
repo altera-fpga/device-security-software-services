@@ -338,7 +338,7 @@ class TcbInfoVerifierTest {
     }
 
     private void mockFamilyName() {
-        final String subject = String.format("CN=Intel:%s:L0:DW43eBZHek7h0vG3:0123456789abcdef", FAMILY_NAME);
+        final String subject = "CN=Intel:%s:L0:DW43eBZHek7h0vG3:0123456789abcdef".formatted(FAMILY_NAME);
         mockSubject(subject, childCertificate);
         when(modelVerifier.withFamilyName(any())).thenReturn(modelVerifier);
     }

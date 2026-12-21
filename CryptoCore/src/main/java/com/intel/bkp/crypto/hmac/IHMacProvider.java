@@ -57,7 +57,7 @@ public interface IHMacProvider {
 
     static void validateHmac(byte[] expected, byte[] actual) throws HMacProviderException {
         if (!Arrays.equals(expected, actual)) {
-            throw new HMacProviderException(String.format("HMAC verification failed. Expected: %s, Actual: %s",
+            throw new HMacProviderException("HMAC verification failed. Expected: %s, Actual: %s".formatted(
                 toHex(expected), toHex(actual)));
         }
     }

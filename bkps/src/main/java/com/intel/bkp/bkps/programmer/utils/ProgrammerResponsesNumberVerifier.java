@@ -46,8 +46,8 @@ public class ProgrammerResponsesNumberVerifier {
         throws ProgrammerResponseNumberException {
         final int responsesNumber = responses.size();
         if (responsesNumber != expected) {
-            final String errorMessage = String.format("Returned number of responses is different than expected. "
-                + "Expected: %d, Actual: %s", expected, responsesNumber);
+            final String errorMessage = ("Returned number of responses is different than expected. "
+                + "Expected: %d, Actual: %s").formatted(expected, responsesNumber);
             throw new ProgrammerResponseNumberException(errorMessage);
         }
     }
@@ -56,8 +56,8 @@ public class ProgrammerResponsesNumberVerifier {
         throws ProgrammerResponseNumberException {
         final int responsesNumber = responses.size();
         if (responsesNumber < min || responsesNumber > max) {
-            final String errorMessage = String.format("Returned number of responses is different than expected. "
-                + "Expected: %d (min), %d (max), Actual: %s", min, max, responsesNumber);
+            final String errorMessage = ("Returned number of responses is different than expected. "
+                + "Expected: %d (min), %d (max), Actual: %s").formatted(min, max, responsesNumber);
             throw new ProgrammerResponseNumberException(errorMessage);
         }
     }

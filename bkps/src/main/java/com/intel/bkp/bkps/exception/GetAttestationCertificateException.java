@@ -40,6 +40,6 @@ public class GetAttestationCertificateException extends BKPBadRequestException {
 
     public GetAttestationCertificateException(String externalMessage) {
         super(new CustomErrorCode(ErrorCodeMap.GET_ATTESTATION_CERT_FAILED,
-            String.format(ErrorCodeMap.GET_ATTESTATION_CERT_FAILED.getExternalMessage(), externalMessage)));
+            ErrorCodeMap.GET_ATTESTATION_CERT_FAILED.getExternalMessage().formatted(externalMessage)));
     }
 }

@@ -61,7 +61,7 @@ public class KeyIdentifierUtils {
 
         return new AuthorityKeyIdentifier(new JcaX509ExtensionUtils()
                 .createAuthorityKeyIdentifier(certificate)
-                .getKeyIdentifier()
+                .getKeyIdentifierOctets()
         );
     }
 
@@ -71,7 +71,7 @@ public class KeyIdentifierUtils {
     public static byte[] getAuthorityKeyIdentifier(final X509Certificate certificate) {
         return getExtensionBytes(certificate, Extension.authorityKeyIdentifier)
                 .map(AuthorityKeyIdentifier::getInstance)
-                .map(AuthorityKeyIdentifier::getKeyIdentifier)
+                .map(AuthorityKeyIdentifier::getKeyIdentifierOctets)
                 .orElse(null);
     }
 

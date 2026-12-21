@@ -155,10 +155,10 @@ class UeidVerifierTest {
     void verify_WithOneCert_DoesNotContainMatchingUid_ReturnsFalse() {
         // given
         final byte[] mismatchedDeviceId = VALID_UID;
-        final String expectedErrorMessage = String.format("""
+        final String expectedErrorMessage = """
                 Certificate has UEID extension with uid that does not match deviceId: %s
                 Expected: %s
-                Actual: %s""",
+                Actual: %s""".formatted(
             certWithUeidExtension.getSubjectX500Principal(), toHex(mismatchedDeviceId), toHex(DEVICE_ID));
 
 
@@ -173,11 +173,10 @@ class UeidVerifierTest {
     @Test
     void verify_WithOneCert_DoesNotContainMatchingUidInSubject_ReturnsFalse() {
         // given
-        final String expectedErrorMessage = String.format(
-            """
+        final String expectedErrorMessage = """
                 Certificate has UEID extension with uid that does not match uid based on subject: %s
                 Uid based on subject: %s
-                Uid in UEID extension: %s""",
+                Uid in UEID extension: %s""".formatted(
             SUBJECT_WITH_DIFFERENT_DEVICE_ID, DIFFERENT_UID, toHex(VALID_UID));
         when(certificate.getCriticalExtensionOIDs()).thenReturn(Set.of(TCG_DICE_UEID.getOid()));
         when(certificate.getExtensionValue(TCG_DICE_UEID.getOid())).thenReturn(fromHex(VALID_UEID_VALUE));
@@ -211,10 +210,10 @@ class UeidVerifierTest {
     @Test
     void verify_WithOneCert_DoesNotContainMatchingFamily_ReturnsFalse() {
         // given
-        final String expectedErrorMessage = String.format("""
+        final String expectedErrorMessage = """
                 Certificate has UEID extension with familyId that does not match family based on subject: %s
                 Expected: 0x35 (easic_n5x)
-                Actual: 0x34 (agilex)""",
+                Actual: 0x34 (agilex)""".formatted(
             SUBJECT_WITH_DIFFERENT_FAMILY);
         when(certificate.getCriticalExtensionOIDs()).thenReturn(Set.of(TCG_DICE_UEID.getOid()));
         when(certificate.getExtensionValue(TCG_DICE_UEID.getOid())).thenReturn(fromHex(VALID_UEID_VALUE));

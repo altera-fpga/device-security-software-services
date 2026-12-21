@@ -212,8 +212,8 @@ public class RomExtensionStructureBuilder extends StructureBuilder<RomExtensionS
     private void verifyMagic(ByteBufferSafe buffer) throws ParseStructureException {
         final int magic = convertInt(buffer.getInt(), ROM_EXT_MAGIC);
         if (MAGIC != magic) {
-            throw new ParseStructureException(String.format("Invalid magic number in Rom structure. "
-                + "Expected: %s, Actual: %s.", toFormattedHex(MAGIC), toFormattedHex(magic)));
+            throw new ParseStructureException(("Invalid magic number in Rom structure. "
+                + "Expected: %s, Actual: %s.").formatted(toFormattedHex(MAGIC), toFormattedHex(magic)));
         }
     }
 

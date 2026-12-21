@@ -110,14 +110,14 @@ public class CommandHeaderManager {
             throwOnError(commandName, parsedHeader);
         } catch (CommandHeaderValidationException e) {
             throw new JtagResponseException(
-                String.format("Failed to parse command [%s] header from response.", commandName));
+                "Failed to parse command [%s] header from response.".formatted(commandName));
         }
     }
 
     private static void verifyCommandHeaderLength(int length) throws CommandHeaderValidationException {
         if (COMMAND_HEADER_LEN != length) {
             throw new CommandHeaderValidationException(
-                String.format(COMMAND_HEADER_INVALID_LENGTH, length, COMMAND_HEADER_LEN));
+                COMMAND_HEADER_INVALID_LENGTH.formatted(length, COMMAND_HEADER_LEN));
         }
     }
 

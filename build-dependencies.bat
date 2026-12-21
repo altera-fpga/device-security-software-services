@@ -421,15 +421,33 @@ if !libspdm_exists! == 1 if !openssl_exists! == 1 (
 
 ::Java Gradle build
 cd "%current_dir%"
+set "DUMMY_KEY_OK="
 If exist "%KEYSTORE_TRUSTSTORE_PATH%" (
 	echo List dummy keys...
 	@echo on
 	%KEYTOOL_EXE% -list -keystore "%KEYSTORE_TRUSTSTORE_PATH%" -storepass donotchange -alias dummy
+	if not errorlevel 1 set "DUMMY_KEY_OK=1"
 )
 
-If not exist "%KEYSTORE_TRUSTSTORE_PATH%" (
+If not defined DUMMY_KEY_OK (
 	echo Generate dummy key...
 	%KEYTOOL_EXE% -genkey -keyalg RSA -keystore "%KEYSTORE_TRUSTSTORE_PATH%" -keysize 2048 -keypass donotchange -storepass donotchange -dname "CN=Developer, OU=Department, O=Company, L=City, ST=State, C=CA" -alias dummy
+	if errorlevel 1 exit /b 1
+)
+
+:: The same file is used as the TLS truststore by the integration tests; a keystore holding only a
+:: PrivateKeyEntry has no trust anchors ("trustAnchors parameter must be non-empty"), so also import the
+:: dummy certificate as a trusted certificate entry.
+%KEYTOOL_EXE% -list -keystore "%KEYSTORE_TRUSTSTORE_PATH%" -storepass donotchange -alias dummy-trusted >nul 2>&1
+if errorlevel 1 (
+	echo Import dummy certificate as trusted entry...
+	set "DUMMY_CERT=%TEMP%\bkps-dummy-cert-!RANDOM!.pem"
+	%KEYTOOL_EXE% -exportcert -rfc -keystore "%KEYSTORE_TRUSTSTORE_PATH%" -storepass donotchange -alias dummy -file "!DUMMY_CERT!"
+	if errorlevel 1 exit /b 1
+	%KEYTOOL_EXE% -importcert -noprompt -keystore "%KEYSTORE_TRUSTSTORE_PATH%" -storepass donotchange -alias dummy-trusted -file "!DUMMY_CERT!"
+	set "DUMMY_IMPORT_RESULT=!ERRORLEVEL!"
+	del /f /q "!DUMMY_CERT!"
+	if not "!DUMMY_IMPORT_RESULT!"=="0" exit /b 1
 )
 set KEYSTORE_DUMMY_ALIAS=dummy
 del /f /q "%current_dir%\bkps\bkps-%BUILD_VERSION%.sql"

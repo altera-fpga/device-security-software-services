@@ -32,14 +32,13 @@
 
 package com.intel.bkp.bkps.crypto.provider;
 
-import org.bouncycastle.util.encoders.Hex;
-
 import java.security.KeyPair;
 import java.security.KeyPairGeneratorSpi;
 import java.security.PrivateKey;
 import java.security.PublicKey;
 import java.security.SecureRandom;
 import java.security.spec.AlgorithmParameterSpec;
+import java.util.HexFormat;
 
 public class EC extends KeyPairGeneratorSpi {
 
@@ -73,7 +72,7 @@ public class EC extends KeyPairGeneratorSpi {
                             + "1408e438a46c2021eeee1f30210e7db208c8ab859f7e0c9959fcc9010d125e41d9402bf6f708b9309804"
                             + "ccb69d5d095fdb74d0ac9c2e8c34c7d6e08283f7a1b2c63d9ffef0b8bf94a01ec2";
 
-                    return Hex.decode(publicKeyEncodedHexString);
+                    return HexFormat.of().parseHex(publicKeyEncodedHexString);
                 }
             },
             new PrivateKey() {
@@ -94,7 +93,7 @@ public class EC extends KeyPairGeneratorSpi {
                             + "1408e438a46c2021eeee1f30210e7db208c8ab859f7e0c9959fcc9010d125e41d9402bf6f708b9309804"
                             + "ccb69d5d095fdb74d0ac9c2e8c34c7d6e08283f7a1b2c63d9ffef0b8bf94a01ec2";
 
-                    return Hex.decode(publicKeyEncodedHexString);
+                    return HexFormat.of().parseHex(publicKeyEncodedHexString);
                 }
             }
         );

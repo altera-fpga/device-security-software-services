@@ -99,7 +99,7 @@ class PemFormatEncoderTest {
     void encodeCertificateRequest_ShouldEncodeCertificateRequest() {
         // given
         byte[] content = "test".getBytes();
-        String output = String.format("%s%s%s", CSR.getBegin(), "dGVzdA==", CSR.getEnd());
+        String output = "%s%s%s".formatted(CSR.getBegin(), "dGVzdA==", CSR.getEnd());
 
         // when
         String encoded = PemFormatEncoder.encode(CSR, content);
@@ -112,7 +112,7 @@ class PemFormatEncoderTest {
     void encodeCrlRequest_ShouldEncodeCrlRequest() {
         // given
         byte[] content = "test".getBytes();
-        String output = String.format("%s%s%s", CRL.getBegin(), "dGVzdA==", CRL.getEnd());
+        String output = "%s%s%s".formatted(CRL.getBegin(), "dGVzdA==", CRL.getEnd());
 
         // when
         String encoded = PemFormatEncoder.encode(CRL, content);

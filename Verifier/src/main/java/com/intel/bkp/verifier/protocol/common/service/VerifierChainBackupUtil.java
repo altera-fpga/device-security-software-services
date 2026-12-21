@@ -69,7 +69,7 @@ public class VerifierChainBackupUtil {
         final Path fileName = chainFile.toPath().getFileName();
         final long timestamp = getTimestamp();
         final String randomizedHex = getRandomizedHex();
-        return String.format("%s.backup_%d_%s", fileName, timestamp, randomizedHex);
+        return "%s.backup_%d_%s".formatted(fileName, timestamp, randomizedHex);
     }
 
     long getTimestamp() {

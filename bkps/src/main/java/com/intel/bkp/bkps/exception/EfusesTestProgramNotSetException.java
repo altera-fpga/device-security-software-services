@@ -35,6 +35,6 @@ package com.intel.bkp.bkps.exception;
 public class EfusesTestProgramNotSetException extends ProvisioningGenericException {
 
     public EfusesTestProgramNotSetException(Long cfgId) {
-        super(String.format("TestProgram parameter is not set for configuration of id: %d", cfgId));
+        super("TestProgram parameter is not set for configuration of id: %d".formatted(cfgId));
     }
 }

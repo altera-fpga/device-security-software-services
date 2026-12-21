@@ -42,6 +42,8 @@ import com.intel.bkp.core.utils.CustomErrorCode;
 import lombok.extern.slf4j.Slf4j;
 
 import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.Optional;
 
@@ -65,7 +67,13 @@ public abstract class CacheObjectFetcherBase<T> {
     public Optional<T> fetch(String url) {
         String validUrl = validate(url);
         return findValidInCache(validUrl)
-            .or(() -> downloadAndSaveInCache(validUrl));
+            .or(() -> {
+                if (validUrl.toLowerCase().startsWith("file://")) {
+                    log.info("Local file path is not supported, skipping download: {}", validUrl);
+                    return Optional.empty();
+                }
+                return downloadAndSaveInCache(validUrl);
+            });
     }
 
     public Optional<T> fetchSkipCache(String url) {
@@ -77,9 +85,12 @@ public abstract class CacheObjectFetcherBase<T> {
 
     private String validate(String url) {
         try {
-            URL originalUrl = new URL(url);
+            URL originalUrl = new URI(url).toURL();
+            if (originalUrl.getProtocol().equals("file")) {
+                return url;
+            }
             String originalDomain = originalUrl.getProtocol() + "://" + originalUrl.getAuthority();
-            URL expectedUrl = new URL(distributionPoint.getMainPath());
+            URL expectedUrl = new URI(distributionPoint.getMainPath()).toURL();
             String expectedDomain = expectedUrl.getProtocol() + "://" + expectedUrl.getAuthority();
             String validUrl = url;
             // Replace only if the domains are different
@@ -87,9 +98,9 @@ public abstract class CacheObjectFetcherBase<T> {
                 validUrl = originalUrl.toString().replaceFirst(originalDomain, expectedDomain);
             }
             return validUrl;
-        } catch (MalformedURLException e) {
+        } catch (MalformedURLException | URISyntaxException | IllegalArgumentException e) {
             throw new BKPRuntimeException(new CustomErrorCode(ErrorCodeMap.MALFORMED_URL_PATH,
-                String.format(ErrorCodeMap.MALFORMED_URL_PATH.getExternalMessage(), url)));
+                ErrorCodeMap.MALFORMED_URL_PATH.getExternalMessage().formatted(url)));
         }
     }
 

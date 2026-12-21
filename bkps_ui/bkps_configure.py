@@ -254,7 +254,7 @@ def _bc_keystore_has_alias(cfg: Config, alias: str) -> bool:
     Args:
         alias: Keystore alias to look for (e.g. ``qek_encryption_key``).
     """
-    bc_jar = os.path.join(cfg.bkps_dir, "libs-ext", "bcprov-jdk18on-1.78.1.jar")
+    bc_jar = os.path.join(cfg.bkps_dir, "libs-ext", "bcprov-jdk18on-1.86.jar")
     bc_keystore = os.path.join(cfg.bkps_dir, "keys", "bc-keystore-bkps-static.jks")
     if not os.path.isfile(bc_jar) or not os.path.isfile(bc_keystore):
         return False

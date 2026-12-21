@@ -48,7 +48,6 @@ import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -60,7 +59,6 @@ import java.util.List;
 import static com.intel.bkp.core.utils.ApplicationConstants.REQUEST_BODY_STRING_MAX_SIZE;
 
 @RestController
-@Validated
 @RequestMapping(InitializationResource.SEALING_KEY_BASE)
 @AllArgsConstructor(access = AccessLevel.PACKAGE)
 @Slf4j

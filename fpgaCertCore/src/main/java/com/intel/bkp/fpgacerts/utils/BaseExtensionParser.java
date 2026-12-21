@@ -77,6 +77,6 @@ public abstract class BaseExtensionParser<T> {
     }
 
     protected String getExtensionParsingError(final X509Extension x509Obj) {
-        return String.format(ERROR_MESSAGE, extensionName, getObjDescription(x509Obj));
+        return ERROR_MESSAGE.formatted(extensionName, getObjDescription(x509Obj));
     }
 }

@@ -54,7 +54,6 @@ import com.intel.bkp.core.psgcertificate.PsgAesKeyBuilderFactory;
 import com.intel.bkp.core.psgcertificate.PsgAesKeyBuilderSDM12;
 import com.intel.bkp.core.psgcertificate.enumerations.StorageType;
 import com.intel.bkp.crypto.exceptions.EncryptionProviderException;
-import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -68,7 +67,6 @@ import org.mockito.quality.Strictness;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Path;
-import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -89,7 +87,7 @@ import static org.mockito.Mockito.when;
 @MockitoSettings(strictness = Strictness.LENIENT)
 public class ServiceConfigurationServiceTest {
 
-    private static final String AES_KEY_INVALID_LEN = StringUtils.repeat("00", 4);
+    private static final String AES_KEY_INVALID_LEN = "00".repeat(4);
 
     @Mock
     private ServiceConfigurationRepository serviceConfigurationRepository;
@@ -334,7 +332,7 @@ public class ServiceConfigurationServiceTest {
     @Test
     void findAllForResponse() {
         // given
-        when(serviceConfigurationRepository.findAll()).thenReturn(Collections.singletonList(serviceConfiguration));
+        when(serviceConfigurationRepository.findAll()).thenReturn(List.of(serviceConfiguration));
         when(serviceConfigurationMapper.toResultDto(serviceConfiguration))
             .thenReturn(serviceConfigurationResponseDTO);
 
@@ -343,7 +341,7 @@ public class ServiceConfigurationServiceTest {
 
         // then
         assertArrayEquals(
-            Collections.singletonList(serviceConfigurationResponseDTO).toArray(), result.toArray());
+            List.of(serviceConfigurationResponseDTO).toArray(), result.toArray());
 
     }
 

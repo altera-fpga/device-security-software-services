@@ -203,7 +203,7 @@ class KeystoreViewerDialog(QDialog):
                     keys_dir = os.path.join(bkps_dir, 'keys')
                     libs_ext_dir = os.path.join(bkps_dir, 'libs-ext')
                     bc_password = getattr(cfg, 'bc_keystore_password', None)
-                    bc_jar = os.path.join(libs_ext_dir, 'bcprov-jdk18on-1.78.1.jar')
+                    bc_jar = os.path.join(libs_ext_dir, 'bcprov-jdk18on-1.86.jar')
                     
                     # BKPS Keystore
                     bkps_ks = os.path.join(keys_dir, 'bkps_keystore.p12')

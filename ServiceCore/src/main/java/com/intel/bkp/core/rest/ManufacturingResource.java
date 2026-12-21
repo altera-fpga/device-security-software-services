@@ -42,7 +42,11 @@ public final class ManufacturingResource {
     public static final String SYNC_NODE = "/manufacturing" + VERSION;
     public static final String GET_LAST_SYNC_TIMESTAMP = "/init";
     public static final String UPLOAD_MANIFESTS = "/upload";
+    public static final String ASTRAP_INIT = "/astrap/init";
+    public static final String ASTRAP_UPLOAD = "/astrap/upload";
 
     public static final String GET_LAST_SYNC_TIMESTAMP_SHORT = SYNC_NODE + GET_LAST_SYNC_TIMESTAMP;
     public static final String UPLOAD_MANIFESTS_SHORT = SYNC_NODE + UPLOAD_MANIFESTS;
+    public static final String ASTRAP_INIT_SHORT = SYNC_NODE + ASTRAP_INIT;
+    public static final String ASTRAP_UPLOAD_SHORT = SYNC_NODE + ASTRAP_UPLOAD;
 }

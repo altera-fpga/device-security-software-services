@@ -44,7 +44,7 @@ public class JtagUnknownCommandResponseException extends RuntimeException {
     }
 
     public JtagUnknownCommandResponseException(String responseName, int commandId, int commandClient, int errorCode) {
-        super(String.format("Command [%s] of id '%d' and client '%d' failed with code: '%d' (0x%s).",
+        super("Command [%s] of id '%d' and client '%d' failed with code: '%d' (0x%s).".formatted(
             responseName, commandId, commandClient, errorCode, Integer.toHexString(errorCode)));
     }
 }

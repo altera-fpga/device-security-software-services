@@ -33,7 +33,6 @@
 package com.intel.bkp.verifier.transport.systemconsole;
 
 import com.intel.bkp.verifier.exceptions.TclCommandException;
-import org.apache.commons.io.IOUtils;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -66,7 +65,7 @@ public class TclCommands {
         ClassLoader classLoader = getClass().getClassLoader();
         try (InputStream inputStream = classLoader.getResourceAsStream(SYSTEM_CONSOLE_RESOURCE_PATH + scriptFile)) {
             assert inputStream != null;
-            return IOUtils.toString(inputStream, StandardCharsets.UTF_8);
+            return new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
         } catch (IOException e) {
             throw new TclCommandException("Failed to load resource file: " + scriptFile, e);
         }

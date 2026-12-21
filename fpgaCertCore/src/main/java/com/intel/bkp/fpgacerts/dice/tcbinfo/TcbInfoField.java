@@ -71,7 +71,7 @@ public enum TcbInfoField {
             .filter(type -> type.ordinal() == tagNo)
             .findFirst()
             .orElseThrow(
-                () -> new TcbInfoFieldException(String.format(UNSUPPORTED_FIELD, tagNo))
+                () -> new TcbInfoFieldException(UNSUPPORTED_FIELD.formatted(tagNo))
             );
     }
 }

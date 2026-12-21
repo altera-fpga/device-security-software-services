@@ -46,7 +46,7 @@ public class ToStringUtils {
 
     public static <T> String includeIfPresent(String fieldName, Optional<T> field) {
         return field
-            .map(obj -> String.format(" %s=%s", fieldName, obj))
+            .map(obj -> " %s=%s".formatted(fieldName, obj))
             .orElse("");
     }
 }

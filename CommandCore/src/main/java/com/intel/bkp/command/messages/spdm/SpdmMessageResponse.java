@@ -64,7 +64,7 @@ public class SpdmMessageResponse implements BytesConvertible {
 
     @Override
     public String toString() {
-        return String.format("%s(header = %s, payload = %s) [ RAW = %s ]",
+        return "%s(header = %s, payload = %s) [ RAW = %s ]".formatted(
             this.getClass().getSimpleName(),
             header,
             payload.length != 0 ? toHex(payload) : "None",

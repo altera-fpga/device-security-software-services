@@ -289,12 +289,22 @@ function copy_dependencies() {
 }
 
 function create_dummy_key_if_does_not_exist() {
-    if [ -f "${TRUSTSTORE_PATH}" ]; then
-        if keytool -list -keystore "${TRUSTSTORE_PATH}" -storepass donotchange -alias dummy; then
-            return
-        fi
+    if [ ! -f "${TRUSTSTORE_PATH}" ] || ! keytool -list -keystore "${TRUSTSTORE_PATH}" -storepass donotchange -alias dummy; then
+        keytool -genkey -keyalg RSA -keystore "${TRUSTSTORE_PATH}" -keysize 2048 -keypass donotchange -storepass donotchange -dname "CN=Developer, OU=Department, O=Company, L=City, ST=State, C=CA" -alias dummy || return 1
     fi
-    keytool -genkey -keyalg RSA -keystore "${TRUSTSTORE_PATH}" -keysize 2048 -keypass donotchange -storepass donotchange -dname "CN=Developer, OU=Department, O=Company, L=City, ST=State, C=CA" -alias dummy
+
+    # The same file is used as the TLS truststore by the integration tests; a keystore holding only a
+    # PrivateKeyEntry has no trust anchors ("trustAnchors parameter must be non-empty"), so also import the
+    # dummy certificate as a trusted certificate entry.
+    if ! keytool -list -keystore "${TRUSTSTORE_PATH}" -storepass donotchange -alias dummy-trusted; then
+        local dummy_cert
+        dummy_cert=$(mktemp) || return 1
+        keytool -exportcert -rfc -keystore "${TRUSTSTORE_PATH}" -storepass donotchange -alias dummy -file "${dummy_cert}" &&
+            keytool -importcert -noprompt -keystore "${TRUSTSTORE_PATH}" -storepass donotchange -alias dummy-trusted -file "${dummy_cert}"
+        local import_result=$?
+        rm -f "${dummy_cert}"
+        return ${import_result}
+    fi
 }
 
 function build_fcs_server_internal() {

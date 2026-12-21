@@ -36,11 +36,13 @@ import com.intel.bkp.bkps.BkpsApp;
 import com.intel.bkp.bkps.rest.configuration.service.ImportKeyService;
 import com.intel.bkp.bkps.rest.initialization.InitializationResource;
 import com.intel.bkp.core.security.ISecurityProvider;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.annotation.DirtiesContext;
@@ -71,8 +73,16 @@ public class ImportKeyControllerTestIT {
 
     private MockMvc restMockMvc;
 
+    private AutoCloseable mocks;
+
+    @AfterEach
+    void closeMocks() throws Exception {
+        mocks.close();
+    }
+
     @BeforeEach
     void setup() {
+        mocks = MockitoAnnotations.openMocks(this);
         this.restMockMvc = MockMvcBuilders.standaloneSetup(sut).build();
     }
 

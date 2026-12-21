@@ -44,7 +44,7 @@ public class SetAuthorityPufTypeNotSupported extends BKPBadRequestException {
 
     public SetAuthorityPufTypeNotSupported(List<PufType> supported, PufType providedPufType) {
         super(new CustomErrorCode(PUF_TYPE_NOT_SUPPORTED_FOR_SET_AUTHORITY,
-                String.format(PUF_TYPE_NOT_SUPPORTED_FOR_SET_AUTHORITY.getExternalMessage(),
+                PUF_TYPE_NOT_SUPPORTED_FOR_SET_AUTHORITY.getExternalMessage().formatted(
                     supported.stream().map(PufType::getAlternativeName).toList())),
             "Provided PUF Type: " + providedPufType.getAlternativeName());
     }

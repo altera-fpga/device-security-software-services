@@ -162,7 +162,7 @@ public class JceSecurityProvider implements ISecurityProvider {
     private Provider initialize() {
         Optional<Provider> availableProvider = getSystemProvider(this.providerName);
         return availableProvider.orElseThrow(() -> new JceSecurityProviderException(
-            String.format("Failed to find system provider: %s", this.providerName)
+            "Failed to find system provider: %s".formatted(this.providerName)
         ));
     }
 
@@ -257,7 +257,7 @@ public class JceSecurityProvider implements ISecurityProvider {
             return rsaEncryptionProvider.decrypt(encryptedData);
         } catch (FailsafeException | EncryptionProviderException e) {
             throw new JceSecurityProviderException(
-                String.format("Failed to decrypt RSA encoded message for key '%s'.", alias), e);
+                "Failed to decrypt RSA encoded message for key '%s'.".formatted(alias), e);
         }
     }
 
@@ -269,7 +269,7 @@ public class JceSecurityProvider implements ISecurityProvider {
             saveSecureEnclave();
         } catch (KeystoreGenericException e) {
             throw new JceSecurityProviderException(
-                String.format("Failed to import secret key with alias '%s'.", name), e);
+                "Failed to import secret key with alias '%s'.".formatted(name), e);
         }
     }
 
@@ -282,7 +282,7 @@ public class JceSecurityProvider implements ISecurityProvider {
             saveSecureEnclave();
         } catch (KeystoreGenericException e) {
             throw new JceSecurityProviderException(
-                String.format("Failed to import EC key with alias '%s'.", name), e);
+                "Failed to import EC key with alias '%s'.".formatted(name), e);
         }
     }
 
@@ -292,7 +292,7 @@ public class JceSecurityProvider implements ISecurityProvider {
             Failsafe.with(retryPolicy).run(() -> keyStore.deleteEntry(name));
             saveSecureEnclave();
         } catch (FailsafeException e) {
-            throw new JceSecurityProviderException(String.format("Failed to delete security object '%1s'.", name), e);
+            throw new JceSecurityProviderException("Failed to delete security object '%1s'.".formatted(name), e);
         }
     }
 
@@ -302,7 +302,7 @@ public class JceSecurityProvider implements ISecurityProvider {
             return Failsafe.with(retryPolicyWithBoolean).get(() -> keyStore.isKeyEntry(name));
         } catch (FailsafeException e) {
             throw new JceSecurityProviderException(
-                String.format("Failed to check if security object '%1s' exists.", name), e);
+                "Failed to check if security object '%1s' exists.".formatted(name), e);
         }
     }
 
@@ -314,7 +314,7 @@ public class JceSecurityProvider implements ISecurityProvider {
             .map(Certificate::getPublicKey)
             .map(Key::getEncoded)
             .orElseThrow(() -> new JceSecurityProviderException(
-                String.format("Failed to retrieve public key for key '%1s'.", name)));
+                "Failed to retrieve public key for key '%1s'.".formatted(name)));
     }
 
     public PublicKey getPubKeyObjFromSecurityObject(String name) {
@@ -324,7 +324,7 @@ public class JceSecurityProvider implements ISecurityProvider {
             .map(certificates1 -> certificates1[0])
             .map(Certificate::getPublicKey)
             .orElseThrow(() -> new JceSecurityProviderException(
-                String.format("Failed to retrieve public key for key '%1s'.", name)));
+                "Failed to retrieve public key for key '%1s'.".formatted(name)));
     }
 
     private Certificate[] getCertificates(String name) {
@@ -333,7 +333,7 @@ public class JceSecurityProvider implements ISecurityProvider {
             return Failsafe.with(retryPolicyWithResult).get(() -> keyStore.getCertificateChain(name));
         } catch (FailsafeException e) {
             throw new JceSecurityProviderException(
-                String.format("Failed to retrieve certificate for key '%1s'. KeyStore is not initialized.", name), e);
+                "Failed to retrieve certificate for key '%1s'. KeyStore is not initialized.".formatted(name), e);
         }
     }
 
@@ -357,16 +357,16 @@ public class JceSecurityProvider implements ISecurityProvider {
             return signature;
         } catch (FailsafeException e) {
             throw new JceSecurityProviderException(
-                String.format("Failed to retrieve key '%1s'. KeyStore may be not initialized.", name), e);
+                "Failed to retrieve key '%1s'. KeyStore may be not initialized.".formatted(name), e);
         } catch (KeystoreGenericException e) {
             throw new JceSecurityProviderException(
-                String.format("Failed to sign data with private key '%1s'.", name), e);
+                "Failed to sign data with private key '%1s'.".formatted(name), e);
         } catch (NoSuchAlgorithmException | InvalidKeySpecException e) {
             throw new JceSecurityProviderException(
-                String.format("Failed to get public key from object '%1s'.", name), e);
+                "Failed to get public key from object '%1s'.".formatted(name), e);
         } catch (InvalidSignatureException e) {
             throw new JceSecurityProviderException(
-                String.format("Failed to get verify created signature with object '%1s'.", name), e);
+                "Failed to get verify created signature with object '%1s'.".formatted(name), e);
         }
     }
 
@@ -377,7 +377,7 @@ public class JceSecurityProvider implements ISecurityProvider {
                 .get(() -> (SecretKey) keyStore.getKey(name, "".toCharArray()));
         } catch (FailsafeException e) {
             throw new JceSecurityProviderException(
-                String.format("Failed to retrieve SecretKey for alias '%s'.", name), e);
+                "Failed to retrieve SecretKey for alias '%s'.".formatted(name), e);
         }
     }
 
@@ -388,7 +388,7 @@ public class JceSecurityProvider implements ISecurityProvider {
                 .get(() -> (PrivateKey) keyStore.getKey(name, "".toCharArray()));
         } catch (FailsafeException e) {
             throw new JceSecurityProviderException(
-                String.format("Failed to retrieve PrivateKey for alias '%s'.", name), e);
+                "Failed to retrieve PrivateKey for alias '%s'.".formatted(name), e);
         }
     }
 

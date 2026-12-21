@@ -154,7 +154,7 @@ public class ByteSwap {
     private static void verifyIfArrayIsMultipleOfValue(byte[] array, int value) {
         if (array.length % value != 0) {
             throw new ByteBufferSafeException(
-                String.format(ARRAY_LENGTH_NOT_MULTIPLE_OF, array.length, value)
+                ARRAY_LENGTH_NOT_MULTIPLE_OF.formatted(array.length, value)
             );
         }
     }
